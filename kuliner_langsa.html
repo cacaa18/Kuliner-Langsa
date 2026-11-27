@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kulineran Langsa — Katalog Kuliner Khas Kota Langsa &amp; Pesan WhatsApp</title>
+  <meta name="description" content="Platform katalog makanan UMKM Kota Langsa, Aceh. Pelaku UMKM dapat menambah & mengelola menu jualan dan pelanggan dapat memesan langsung via WhatsApp.">
+
+  <!-- Content Security Policy (CSP) Ketat: Tanpa unsafe-eval dan tanpa wildcard * -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Konfigurasi Palet Warna 60-30-10 Kuliner Aceh & Kota Langsa -->
+  <style>
+    :root {
+      /* 60% Dasar Hangat */
+      --bg-ivory: #FAF6EE;
+      --bg-card: #FFFFFF;
+      /* 30% Sekunder Pesisir Langsa */
+      --coastal-blue: #2B6E82;
+      --coastal-deep: #1D4E5E;
+      --teal-soft: #E6F2F5;
+      /* 10% Aksen Kontras Menggugah Selera */
+      --spice-orange: #D96B27;
+      --spice-hover: #B85417;
+      --pandan-green: #2E7D5B;
+      --pandan-hover: #236146;
+      /* Tipografi Kontras Tinggi */
+      --text-ink: #1A2830;
+      --text-muted: #4C606B;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-ivory);
+      color: var(--text-ink);
+      overflow-x: hidden;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFE8DA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2B6E82;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D96B27;
+    }
+
+    /* Kartu Produk Dinamis dengan Border Aksen Rempah saat Hover */
+    .product-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid rgba(43, 110, 130, 0.16);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--spice-orange);
+      box-shadow: 0 16px 32px -12px rgba(217, 107, 39, 0.22);
+    }
+
+    /* Animasi Toast */
+    @keyframes toastSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .toast-item {
+      animation: toastSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Aksesibilitas Focus Ring */
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid #D96B27;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF6EE] text-[#1A2830] antialiased selection:bg-[#D96B27] selection:text-white">
+
+  <!-- ==================== 1. HEADER NAVIGASI RESPONSIF (30% BIRU PESISIR + 10% AKSEN REMPAH) ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-[#2B6E82] text-white shadow-md border-b border-[#1D4E5E]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Logo Kulineran Langsa -->
+        <a href="#beranda" class="flex items-center gap-3 group rounded-2xl p-1">
+          <div class="w-11 h-11 rounded-2xl bg-[#D96B27] flex items-center justify-center text-white shadow-md group-hover:bg-[#B85417] transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 11h18"/>
+              <path d="M5 11a7 7 0 0 0 14 0"/>
+              <path d="M8 21h8"/>
+              <path d="M12 18v3"/>
+              <path d="M8 7c0-1.5 1-2 1-3.5"/>
+              <path d="M12 7c0-1.5 1-2 1-3.5"/>
+              <path d="M16 7c0-1.5 1-2 1-3.5"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-serif-display text-lg sm:text-xl font-extrabold tracking-tight text-[#FAF6EE] leading-none">Kulineran Langsa</span>
+            <span class="block text-xs font-semibold text-[#E6F2F5]/90 mt-1">UMKM &amp; Kafe Kota Langsa</span>
+          </div>
+        </a>
+
+        <!-- Navigasi Desktop -->
+        <nav aria-label="Navigasi Utama" class="hidden xl:flex items-center gap-1">
+          <a href="#beranda" class="px-3 py-2 rounded-2xl text-sm font-semibold text-[#FAF6EE] hover:bg-[#1D4E5E] transition-colors">Beranda</a>
+          <a href="#eksplorasi" data-nav-mode="umkm" class="nav-mode-link px-3 py-2 rounded-2xl text-sm font-semibold text-[#FAF6EE] hover:bg-[#1D4E5E] transition-colors">Katalog UMKM</a>
+          <a href="#eksplorasi" data-nav-mode="cafe" class="nav-mode-link px-3 py-2 rounded-2xl text-sm font-semibold text-[#FAF6EE] hover:bg-[#1D4E5E] transition-colors">Kafe Langsa</a>
+          <a href="#tentang" class="px-3 py-2 rounded-2xl text-sm font-semibold text-[#FAF6EE] hover:bg-[#1D4E5E] transition-colors">Tentang Kami</a>
+        </nav>
+
+        <!-- Tombol Aksi: Daftar Mitra, Kelola Menu, + Tambah Menu & Keranjang -->
+        <div class="flex items-center gap-2">
+          <button id="btn-open-partner-modal" type="button" class="hidden lg:inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-2xl bg-[#2E7D5B] hover:bg-[#236146] text-white text-xs sm:text-sm font-extrabold shadow-xs transition-colors cursor-pointer">
+            <span>Daftar Mitra</span>
+          </button>
+
+          <button id="btn-open-manage-modal" type="button" class="hidden md:inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-2xl bg-[#1D4E5E] hover:bg-[#153B47] border border-white/15 text-[#E6F2F5] text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+            <span>Kelola</span>
+          </button>
+
+          <button id="btn-open-add-modal" type="button" class="hidden sm:inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-2xl bg-[#D96B27] hover:bg-[#B85417] text-white text-xs sm:text-sm font-extrabold shadow-sm transition-all active:scale-95 cursor-pointer">
+            <span>+ Menu</span>
+          </button>
+
+          <button id="btn-open-cart" type="button" aria-label="Buka Keranjang Belanja" class="relative inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 sm:px-4 py-2 rounded-2xl bg-[#FAF6EE] hover:bg-white text-[#1A2830] text-sm font-extrabold shadow-sm transition-all active:scale-95 cursor-pointer">
+            <svg class="w-5 h-5 text-[#2B6E82]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"/>
+              <circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <span class="hidden md:inline">Keranjang</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[23px] h-[23px] px-1.5 text-xs font-extrabold rounded-full bg-[#D96B27] text-white">0</span>
+          </button>
+
+          <!-- Tombol Hamburger Mobile -->
+          <button id="btn-mobile-menu" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Buka Menu Navigasi" class="xl:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-2xl bg-[#1D4E5E] text-[#FAF6EE] hover:bg-[#153B47] transition-colors cursor-pointer">
+            <svg id="icon-menu-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+            <svg id="icon-menu-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Drawer Navigasi Mobile -->
+    <div id="mobile-nav-drawer" class="hidden xl:hidden bg-[#1D4E5E] border-t border-white/15 px-4 pt-3 pb-5 space-y-2 shadow-xl">
+      <a href="#beranda" class="mobile-nav-link flex items-center min-h-[44px] px-4 py-2.5 rounded-2xl text-base font-semibold text-[#FAF6EE] hover:bg-[#2B6E82]">Beranda</a>
+      <a href="#eksplorasi" data-nav-mode="umkm" class="mobile-nav-link nav-mode-link flex items-center min-h-[44px] px-4 py-2.5 rounded-2xl text-base font-semibold text-[#FAF6EE] hover:bg-[#2B6E82]">Katalog Kuliner UMKM</a>
+      <a href="#eksplorasi" data-nav-mode="cafe" class="mobile-nav-link nav-mode-link flex items-center min-h-[44px] px-4 py-2.5 rounded-2xl text-base font-semibold text-[#FAF6EE] hover:bg-[#2B6E82]">Direktori Kafe Langsa</a>
+      <a href="#tentang" class="mobile-nav-link flex items-center min-h-[44px] px-4 py-2.5 rounded-2xl text-base font-semibold text-[#FAF6EE] hover:bg-[#2B6E82]">Tentang Kami</a>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
+        <button id="btn-mobile-add-modal" type="button" class="flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-2xl bg-[#D96B27] hover:bg-[#B85417] text-white text-sm font-extrabold transition-colors cursor-pointer">+ Tambah Menu UMKM</button>
+        <button id="btn-mobile-partner-modal" type="button" class="flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-2xl bg-[#2E7D5B] hover:bg-[#236146] text-white text-sm font-extrabold transition-colors cursor-pointer">Daftarkan UMKM / Kafe</button>
+        <button id="btn-mobile-manage-modal" type="button" class="flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-2xl bg-[#2B6E82] hover:bg-[#235B6C] border border-white/20 text-[#FAF6EE] text-sm font-bold transition-colors cursor-pointer">Kelola Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION DENGAN CTA & RANDOMIZER ==================== -->
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-[#E6F2F5] via-[#FAF6EE] to-[#FAF6EE] pt-8 pb-10 sm:pt-12 sm:pb-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-br from-[#1D4E5E] via-[#2B6E82] to-[#3B7B8C] p-7 sm:p-11 lg:p-14 text-[#FAF6EE] shadow-xl relative overflow-hidden border border-[#2B6E82]">
+          
+          <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#D96B27]/25 blur-2xl pointer-events-none" aria-hidden="true"></div>
+          <div class="absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-[#2E7D5B]/25 blur-2xl pointer-events-none" aria-hidden="true"></div>
+
+          <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#D96B27] text-white text-xs sm:text-sm font-extrabold shadow-xs">
+                <span class="w-2 h-2 rounded-full bg-[#FAF6EE] animate-pulse"></span>
+                <span>Panduan Kuliner UMKM &amp; Nongkrong Kafe Kota Langsa</span>
+              </div>
+
+              <h1 class="font-serif-display text-3xl sm:text-5xl lg:text-[48px] font-extrabold leading-[1.15] text-white">
+                Jajan Kuliner UMKM &amp; Temukan Kafe Terbaik di Kota Langsa.
+              </h1>
+
+              <p class="text-base sm:text-lg text-[#E6F2F5] max-w-2xl leading-relaxed">
+                Pesan langsung hidangan autentik <strong>UMKM Langsa</strong> (Mie Kepiting, Sate Matang, Kue Adee) atau temukan <strong>Kafe &amp; Warkop</strong> nyaman untuk WFC, nongkrong senja, hingga reservasi meja via WhatsApp.
+              </p>
+
+              <!-- Tombol CTA Utama -->
+              <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
+                <a href="#eksplorasi" data-nav-mode="umkm" class="nav-mode-link inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-2xl bg-[#D96B27] hover:bg-[#B85417] text-white font-extrabold text-sm sm:text-base shadow-lg transition-all active:scale-98">
+                  <span>Jajan Kuliner UMKM</span>
+                </a>
+
+                <a href="#eksplorasi" data-nav-mode="cafe" class="nav-mode-link inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-2xl bg-[#FAF6EE] hover:bg-white text-[#1D4E5E] font-extrabold text-sm sm:text-base shadow-md transition-all active:scale-98">
+                  <span>Rekomendasi Kafe Langsa</span>
+                </a>
+
+                <button id="btn-open-randomizer" type="button" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-2xl bg-[#2E7D5B] hover:bg-[#236146] text-white font-extrabold text-sm sm:text-base shadow-md border border-white/20 transition-all active:scale-98 cursor-pointer">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 3 21 3 21 8"/>
+                    <line x1="4" y1="20" x2="21" y2="3"/>
+                    <polyline points="21 16 21 21 16 21"/>
+                    <line x1="15" y1="15" x2="21" y2="21"/>
+                    <line x1="4" y1="4" x2="9" y2="9"/>
+                  </svg>
+                  <span>Bingung Mau Jajan/Ngopi?</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Kartu Ringkasan Ekosistem Kuliner & Kafe Langsa -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl bg-[#FAF6EE] text-[#1A2830] p-6 sm:p-7 shadow-xl border-2 border-white space-y-5">
+                <div class="flex items-center justify-between border-b border-[#2B6E82]/20 pb-4">
+                  <div>
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-[#D96B27]">Satu Platform Kota Langsa</span>
+                    <h2 class="text-lg font-extrabold text-[#1D4E5E] mt-0.5">UMKM &amp; Kafe Pilihan</h2>
+                  </div>
+                  <button id="btn-card-partner" type="button" class="px-3 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#236146] text-white text-xs font-extrabold transition-colors cursor-pointer">+ Gabung Mitra</button>
+                </div>
+
+                <div class="space-y-3 text-sm text-[#4C606B]">
+                  <div class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-[#D96B27] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                    <p><strong class="text-[#1A2830]">Katalog Produk UMKM:</strong> Cek status <em>Ready Stock / PO</em>, masukkan ke keranjang, dan order via WhatsApp lengkap dengan ongkir kecamatan.</p>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-[#2B6E82] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                    <p><strong class="text-[#1A2830]">Direktori Kafe &amp; Warkop:</strong> Filter suasana <em>WFC</em>, <em>Outdoor Senja</em>, <em>Live Music</em>, buka Google Maps, &amp; booking meja via WA.</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5 pt-1 text-center">
+                  <div class="p-3 rounded-2xl bg-[#FFF3EB] border border-[#D96B27]/20">
+                    <p id="hero-stat-products" class="text-xl font-extrabold text-[#D96B27]">8+</p>
+                    <p class="text-xs font-bold text-[#4C606B]">Menu UMKM</p>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-[#E6F2F5] border border-[#2B6E82]/15">
+                    <p id="hero-stat-cafes" class="text-xl font-extrabold text-[#2B6E82]">6+</p>
+                    <p class="text-xs font-bold text-[#4C606B]">Kafe Hits</p>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-[#E8F5EF] border border-[#2E7D5B]/20">
+                    <p class="text-xl font-extrabold text-[#2E7D5B]">WA</p>
+                    <p class="text-xs font-bold text-[#4C606B]">Order &amp; Booking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PUSAT EKSPLORASI: SWITCH MODE KATALOG UMKM & DIREKTORI KAFE ==================== -->
+    <section id="eksplorasi" class="py-10 sm:py-14 bg-[#FAF6EE]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Switch Mode Tab Utama (Katalog UMKM vs Direktori Kafe Langsa) -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-7">
+          <div>
+            <span id="section-eyebrow" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E6F2F5] text-[#2B6E82] text-xs font-extrabold uppercase tracking-wider mb-2 border border-[#2B6E82]/20">
+              <span class="w-2 h-2 rounded-full bg-[#D96B27]"></span>
+              Etalase Kuliner &amp; Tongkrongan Langsa
+            </span>
+            <h2 id="section-main-title" class="font-serif-display text-2xl sm:text-4xl font-extrabold text-[#1D4E5E]">Ragam Menu Pilihan UMKM</h2>
+          </div>
+
+          <!-- Tombol Switcher Mode Mulus -->
+          <div role="tablist" aria-label="Pilih Mode Direktori" class="inline-flex p-1.5 rounded-2xl bg-white border border-[#2B6E82]/25 shadow-xs self-start lg:self-auto">
+            <button id="tab-mode-umkm" type="button" role="tab" aria-selected="true" class="min-h-[44px] px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#D96B27] text-white shadow-xs transition-all cursor-pointer">
+              Katalog Kuliner UMKM
+            </button>
+            <button id="tab-mode-cafe" type="button" role="tab" aria-selected="false" class="min-h-[44px] px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-[#1D4E5E] hover:bg-[#E6F2F5] transition-all cursor-pointer">
+              Rekomendasi Kafe Langsa
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== PANEL A: KATALOG PRODUK UMKM ==================== -->
+        <div id="panel-umkm" class="space-y-8">
+          <!-- Bar Pencarian, Status Stok & Filter Kategori UMKM -->
+          <div class="bg-white p-4 sm:p-6 rounded-3xl border border-[#2B6E82]/20 shadow-sm space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+              <div class="md:col-span-6 relative">
+                <label for="search-input" class="sr-only">Cari makanan atau nama warung UMKM di Langsa</label>
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#2B6E82]">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  </svg>
+                </div>
+                <input id="search-input" type="search" maxlength="60" placeholder="Cari Mie Kepiting, Sate Matang, Kue Adee, Kopi Sanger..." class="w-full min-h-[46px] pl-11 pr-4 py-2.5 rounded-2xl bg-[#FAF6EE] border border-[#2B6E82]/25 text-[#1A2830] placeholder-[#4C606B]/75 text-sm sm:text-base focus:bg-white focus:border-[#D96B27] transition-colors">
+              </div>
+
+              <div class="md:col-span-3">
+                <label for="stock-filter-select" class="sr-only">Filter status ketersediaan UMKM</label>
+                <select id="stock-filter-select" class="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-[#FAF6EE] border border-[#2B6E82]/25 text-[#1A2830] text-sm font-bold focus:bg-white focus:border-[#D96B27] transition-colors cursor-pointer">
+                  <option value="Semua">Semua Status (Ready &amp; PO)</option>
+                  <option value="Ready Stock">Ready Stock Hari Ini</option>
+                  <option value="Pre-Order (PO)">Sistem Pre-Order (PO)</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-3">
+                <label for="sort-select" class="sr-only">Urutkan harga menu</label>
+                <select id="sort-select" class="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-[#FAF6EE] border border-[#2B6E82]/25 text-[#1A2830] text-sm font-bold focus:bg-white focus:border-[#D96B27] transition-colors cursor-pointer">
+                  <option value="newest">Urutkan: Terbaru</option>
+                  <option value="price-asc">Harga: Termurah</option>
+                  <option value="price-desc">Harga: Termahal</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <div id="category-filters" role="group" aria-label="Filter Kategori Kuliner" class="flex flex-wrap gap-2">
+                <button type="button" data-category="Semua" class="category-btn min-h-[44px] px-4 py-2 rounded-2xl text-sm font-extrabold bg-[#D96B27] text-white shadow-sm ring-2 ring-[#D96B27]/30 transition-all cursor-pointer">Semua Menu</button>
+                <button type="button" data-category="Makanan Berat" class="category-btn min-h-[44px] px-4 py-2 rounded-2xl text-sm font-bold bg-[#E6F2F5] text-[#1D4E5E] hover:bg-[#2B6E82] hover:text-white transition-all cursor-pointer">Makanan Berat</button>
+                <button type="button" data-category="Mie &amp; Kuah" class="category-btn min-h-[44px] px-4 py-2 rounded-2xl text-sm font-bold bg-[#E6F2F5] text-[#1D4E5E] hover:bg-[#2B6E82] hover:text-white transition-all cursor-pointer">Mie &amp; Kuah</button>
+                <button type="button" data-category="Kue &amp; Camilan" class="category-btn min-h-[44px] px-4 py-2 rounded-2xl text-sm font-bold bg-[#E6F2F5] text-[#1D4E5E] hover:bg-[#2B6E82] hover:text-white transition-all cursor-pointer">Kue &amp; Camilan</button>
+                <button type="button" data-category="Minuman Khas" class="category-btn min-h-[44px] px-4 py-2 rounded-2xl text-sm font-bold bg-[#E6F2F5] text-[#1D4E5E] hover:bg-[#2B6E82] hover:text-white transition-all cursor-pointer">Minuman Khas</button>
+              </div>
+              <p id="product-count-info" class="text-xs sm:text-sm font-bold text-[#4C606B]" aria-live="polite">Menampilkan 8 menu UMKM</p>
+            </div>
+          </div>
+
+          <!-- Grid Kartu Produk UMKM -->
+          <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+          <!-- Empty State Produk UMKM -->
+          <div id="empty-state" class="hidden text-center py-14 px-4 bg-white rounded-3xl border border-[#2B6E82]/20 shadow-xs">
+            <h3 class="text-lg font-extrabold text-[#1D4E5E]">Menu UMKM Tidak Ditemukan</h3>
+            <p class="text-sm text-[#4C606B] mt-1 max-w-md mx-auto">Tidak ada hidangan yang cocok dengan kata kunci atau filter pilihan Anda.</p>
+            <button id="btn-reset-filter" type="button" class="mt-4 min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#D96B27] hover:bg-[#B85417] text-white text-sm font-extrabold transition-colors cursor-pointer">Atur Ulang Filter</button>
+          </div>
+        </div>
+
+        <!-- ==================== PANEL B: DIREKTORI REKOMENDASI KAFE KOTA LANGSA ==================== -->
+        <div id="panel-cafe" class="hidden space-y-8">
+          <!-- Bar Pencarian, Kecamatan & Filter Suasana (Vibe Tags) Kafe -->
+          <div class="bg-white p-4 sm:p-6 rounded-3xl border border-[#2B6E82]/20 shadow-sm space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+              <div class="md:col-span-6 relative">
+                <label for="cafe-search-input" class="sr-only">Cari nama kafe, menu signature, atau area di Langsa</label>
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#2B6E82]">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  </svg>
+                </div>
+                <input id="cafe-search-input" type="search" maxlength="60" placeholder="Cari nama kafe, Kopi Sanger, Matcha, atau area Hutan Lindung..." class="w-full min-h-[46px] pl-11 pr-4 py-2.5 rounded-2xl bg-[#FAF6EE] border border-[#2B6E82]/25 text-[#1A2830] placeholder-[#4C606B]/75 text-sm sm:text-base focus:bg-white focus:border-[#2B6E82] transition-colors">
+              </div>
+
+              <div class="md:col-span-3">
+                <label for="cafe-district-select" class="sr-only">Filter Kecamatan Kota Langsa</label>
+                <select id="cafe-district-select" class="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-[#FAF6EE] border border-[#2B6E82]/25 text-[#1A2830] text-sm font-bold focus:bg-white focus:border-[#2B6E82] transition-colors cursor-pointer">
+                  <option value="Semua">Semua Area Kota Langsa</option>
+                  <option value="Langsa Kota">Kec. Langsa Kota</option>
+                  <option value="Langsa Lama">Kec. Langsa Lama (Hutan Lindung)</option>
+                  <option value="Langsa Baro">Kec. Langsa Baro</option>
+                  <option value="Langsa Barat">Kec. Langsa Barat / Kuala</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-3">
+                <label for="cafe-status-select" class="sr-only">Filter status operasional kafe</label>
+                <select id="cafe-status-select" class="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-[#FAF6EE] border border-[#2B6E82]/25 text-[#1A2830] text-sm font-bold focus:bg-white focus:border-[#2B6E82] transition-colors cursor-pointer">
+                  <option value="Semua">Semua Jam Buka</option>
+                  <option value="open-now">Sedang Buka Sekarang</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Filter Vibe / Suasana Kafe -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <div id="cafe-vibe-filters" role="group" aria-label="Filter Suasana Kafe" class="flex flex-wrap gap-2">
+                <button type="button" data-vibe="Semua" class="vibe-btn min-h-[44px] px-4 py-2 rounded-2xl text-sm font-extrabold bg-[#2B6E82] text-white shadow-sm ring-2 ring-[#2B6E82]/30 transition-all cursor-pointer">Semua Suasana</button>
+                <button type="button" data-vibe="WFC / Wi-Fi Kencang" class="vibe-btn min-h-[44px] px-4 py-2 rounded-2xl text-sm font-bold bg-[#E6F2F5] text-[#1D4E5E] hover:bg-[#2B6E82] hover:text-white transition-all cursor-pointer">WFC / Wi-Fi Kencang</button>
+                <button type="button" data-vibe="Outdoor / Senja" class="vibe-btn min-h-[44px] px-4 py-2 rounded-2xl text-sm font-bold bg-[#E6F2F5] text-[#1D4E5E] hover:bg-[#2B6E82] hover:text-white transition-all cursor-pointer">Outdoor / Senja</button>
+                <button type="button" data-vibe="Live Music" class="vibe-btn min-h-[44px] px-4 py-2 rounded-2xl text-sm font-bold bg-[#E6F2F5] text-[#1D4E5E] hover:bg-[#2B6E82] hover:text-white transition-all cursor-pointer">Live Music</button>
+                <button type="button" data-vibe="Buka Larut" class="vibe-btn min-h-[44px] px-4 py-2 rounded-2xl text-sm font-bold bg-[#E6F2F5] text-[#1D4E5E] hover:bg-[#2B6E82] hover:text-white transition-all cursor-pointer">Buka Larut</button>
+                <button type="button" data-vibe="Ramah Keluarga" class="vibe-btn min-h-[44px] px-4 py-2 rounded-2xl text-sm font-bold bg-[#E6F2F5] text-[#1D4E5E] hover:bg-[#2B6E82] hover:text-white transition-all cursor-pointer">Ramah Keluarga</button>
+              </div>
+              <p id="cafe-count-info" class="text-xs sm:text-sm font-bold text-[#4C606B]" aria-live="polite">Menampilkan 6 rekomendasi kafe</p>
+            </div>
+          </div>
+
+          <!-- Grid Kartu Kafe Langsa -->
+          <div id="cafe-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+          <!-- Empty State Kafe -->
+          <div id="cafe-empty-state" class="hidden text-center py-14 px-4 bg-white rounded-3xl border border-[#2B6E82]/20 shadow-xs">
+            <h3 class="text-lg font-extrabold text-[#1D4E5E]">Kafe Tidak Ditemukan</h3>
+            <p class="text-sm text-[#4C606B] mt-1 max-w-md mx-auto">Tidak ada kafe yang sesuai dengan filter suasana atau kecamatan pilihan Anda.</p>
+            <button id="btn-reset-cafe-filter" type="button" class="mt-4 min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#2B6E82] hover:bg-[#1D4E5E] text-white text-sm font-extrabold transition-colors cursor-pointer">Tampilkan Semua Kafe</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 4. BAGIAN TENTANG KAMI (30% TEAL LEMBUT & BIRU PESISIR) ==================== -->
+    <section id="tentang" class="py-14 sm:py-20 bg-[#E6F2F5] border-t border-[#2B6E82]/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-3 mb-12">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-[#2B6E82] text-white text-xs font-extrabold uppercase tracking-wider">Ekosistem Kuliner Kota Langsa</span>
+          <h2 class="font-serif-display text-2xl sm:text-4xl font-extrabold text-[#1D4E5E]">Mendukung Pelaku UMKM &amp; Budaya Ngopi Warga Langsa</h2>
+          <p class="text-[#4C606B] text-base sm:text-lg leading-relaxed">
+            <strong>Kulineran Langsa</strong> hadir sebagai jendela digital bagi pedagang kuliner rumahan, kedai legendaris, maupun kafe kekinian di Kota Langsa agar mudah ditemukan warga lokal dan wisatawan.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 sm:p-7 rounded-3xl bg-white border border-[#2B6E82]/15 shadow-xs space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#D96B27] text-white flex items-center justify-center shadow-xs">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-[#1D4E5E]">Etalase UMKM Ready &amp; PO</h3>
+            <p class="text-sm text-[#4C606B] leading-relaxed">
+              Pelaku UMKM dapat menambahkan produk jualan beserta status stok harian (Ready Stock atau Pre-Order) dan menerima pesanan langsung via WhatsApp tanpa potongan komisi.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-7 rounded-3xl bg-white border border-[#2B6E82]/15 shadow-xs space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#2B6E82] text-white flex items-center justify-center shadow-xs">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                <line x1="6" y1="1" x2="6" y2="4"/>
+                <line x1="10" y1="1" x2="10" y2="4"/>
+                <line x1="14" y1="1" x2="14" y2="4"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-[#1D4E5E]">Kurasi Kafe &amp; Warkop Langsa</h3>
+            <p class="text-sm text-[#4C606B] leading-relaxed">
+              Temukan kafe berdasarkan fasilitas Wi-Fi untuk WFC, spot senja, live music akhir pekan, rute Google Maps, hingga reservasi meja langsung ke admin kafe.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-7 rounded-3xl bg-white border border-[#2B6E82]/15 shadow-xs space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#2E7D5B] text-white flex items-center justify-center shadow-xs">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="8.5" cy="7" r="4"/>
+                <line x1="20" y1="8" x2="20" y2="14"/>
+                <line x1="23" y1="11" x2="17" y2="11"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-[#1D4E5E]">Pendaftaran Mitra Terbuka</h3>
+            <p class="text-sm text-[#4C606B] leading-relaxed">
+              Punya kedai kopi atau usaha kuliner baru di Langsa? Gunakan fitur <strong>Daftar Mitra</strong> untuk mengirimkan profil usaha Anda agar tampil di direktori resmi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#1D4E5E] text-[#FAF6EE] py-8 border-t border-[#2B6E82]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="text-center sm:text-left">
+        <p class="font-extrabold">&copy; 2026 Website Kulineran Langsa — Kota Langsa, Aceh.</p>
+        <p class="text-[#E6F2F5]/80 mt-0.5">Katalog Kuliner UMKM &amp; Direktori Rekomendasi Kafe Kota Langsa.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+        <a href="#eksplorasi" data-nav-mode="umkm" class="nav-mode-link hover:text-[#D96B27] font-bold transition-colors">Katalog UMKM</a>
+        <a href="#eksplorasi" data-nav-mode="cafe" class="nav-mode-link hover:text-[#D96B27] font-bold transition-colors">Kafe Langsa</a>
+        <button id="btn-footer-partner" type="button" class="hover:text-[#D96B27] font-bold transition-colors cursor-pointer">Daftar Mitra</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 5. MODAL TAMBAH PRODUK JUALAN UMKM (DENGAN STATUS READY/PO) ==================== -->
+  <div id="add-product-modal" role="dialog" aria-modal="true" aria-labelledby="add-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1A2830]/75 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#2B6E82]/25 max-h-[92vh] flex flex-col">
+      
+      <div class="px-6 py-4 bg-[#2B6E82] text-white flex items-center justify-between">
+        <div>
+          <h3 id="add-modal-title" class="text-lg font-extrabold">Tambah Menu Jualan UMKM</h3>
+          <p class="text-xs text-[#E6F2F5]">Tampilkan menu kuliner Anda di katalog warga Kota Langsa</p>
+        </div>
+        <button id="btn-close-add-modal" type="button" aria-label="Tutup Form Tambah Menu" class="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-white hover:bg-[#1D4E5E] transition-colors cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="add-product-form" class="p-6 overflow-y-auto space-y-4 bg-[#FAF6EE]/50" novalidate>
+        <div>
+          <label for="input-food-name" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Nama Makanan / Minuman <span class="text-[#D96B27]">*</span></label>
+          <input id="input-food-name" type="text" maxlength="60" required placeholder="Contoh: Mie Kepiting Spesial Kuala Langsa" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#D96B27]">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="input-shop-name" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Nama Warung / UMKM <span class="text-[#D96B27]">*</span></label>
+            <input id="input-shop-name" type="text" maxlength="50" required placeholder="Contoh: Kedai Mie Bang Zul" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#D96B27]">
+          </div>
+
+          <div>
+            <label for="input-category" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Kategori Kuliner <span class="text-[#D96B27]">*</span></label>
+            <select id="input-category" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] font-bold focus:border-[#D96B27] cursor-pointer">
+              <option value="Makanan Berat">Makanan Berat</option>
+              <option value="Mie &amp; Kuah">Mie &amp; Kuah</option>
+              <option value="Kue &amp; Camilan">Kue &amp; Camilan</option>
+              <option value="Minuman Khas">Minuman Khas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label for="input-price" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Harga (Rp) <span class="text-[#D96B27]">*</span></label>
+            <input id="input-price" type="number" min="1000" max="10000000" step="500" required placeholder="25000" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#D96B27]">
+          </div>
+
+          <div>
+            <label for="input-stock-status" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Status Stok <span class="text-[#D96B27]">*</span></label>
+            <select id="input-stock-status" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] font-bold focus:border-[#D96B27] cursor-pointer">
+              <option value="Ready Stock">Ready Stock</option>
+              <option value="Pre-Order (PO)">Pre-Order (PO)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="input-wa-number" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">WhatsApp <span class="text-[#D96B27]">*</span></label>
+            <input id="input-wa-number" type="tel" maxlength="16" required placeholder="6281234567890" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#D96B27]">
+          </div>
+        </div>
+
+        <div>
+          <label for="input-image-url" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">URL Foto Makanan (HTTPS) — Opsional</label>
+          <input id="input-image-url" type="url" maxlength="250" placeholder="https://contoh.com/foto.jpg (Kosongkan untuk ilustrasi SVG)" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#D96B27]">
+        </div>
+
+        <div>
+          <label for="input-description" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Deskripsi &amp; Lokasi Warung <span class="text-[#D96B27]">*</span></label>
+          <textarea id="input-description" rows="2" maxlength="180" required placeholder="Contoh: Mie kuning kenyal dengan kepiting segar Langsa. Lokasi: Jl. Ahmad Yani, Gampong Jawa." class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#D96B27]"></textarea>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-end gap-2.5 border-t border-[#2B6E82]/15">
+          <button id="btn-cancel-add-modal" type="button" class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-2xl border border-[#2B6E82]/30 bg-white text-[#1D4E5E] font-bold text-sm hover:bg-[#E6F2F5] transition-colors cursor-pointer">Batal</button>
+          <button type="submit" class="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-2xl bg-[#D96B27] hover:bg-[#B85417] text-white font-extrabold text-sm shadow-sm transition-colors cursor-pointer">Simpan ke Katalog</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 6. MODAL BOOKING MEJA KAFE VIA WHATSAPP ==================== -->
+  <div id="booking-cafe-modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1A2830]/75 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-[#2B6E82]/25 max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 bg-[#2B6E82] text-white flex items-center justify-between">
+        <div>
+          <h3 id="booking-modal-title" class="text-lg font-extrabold">Booking Meja Kafe</h3>
+          <p id="booking-cafe-subtitle" class="text-xs text-[#E6F2F5]">Reservasi tempat nongkrong / WFC via WhatsApp</p>
+        </div>
+        <button id="btn-close-booking-modal" type="button" aria-label="Tutup Booking Meja" class="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-white hover:bg-[#1D4E5E] transition-colors cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="booking-cafe-form" class="p-6 overflow-y-auto space-y-4 bg-[#FAF6EE]/60" novalidate>
+        <div>
+          <label for="booking-guest-name" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Nama Pemesan <span class="text-[#D96B27]">*</span></label>
+          <input id="booking-guest-name" type="text" maxlength="60" required placeholder="Contoh: Teuku Farhan" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#2B6E82]">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="booking-date" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Tanggal <span class="text-[#D96B27]">*</span></label>
+            <input id="booking-date" type="date" required class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#2B6E82]">
+          </div>
+          <div>
+            <label for="booking-time" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Jam Datang <span class="text-[#D96B27]">*</span></label>
+            <input id="booking-time" type="time" value="16:30" required class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#2B6E82]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="booking-pax" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Jumlah Orang <span class="text-[#D96B27]">*</span></label>
+            <input id="booking-pax" type="number" min="1" max="50" value="2" required class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#2B6E82]">
+          </div>
+          <div>
+            <label for="booking-area" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Pilihan Area</label>
+            <select id="booking-area" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm font-bold text-[#1A2830] focus:border-[#2B6E82] cursor-pointer">
+              <option value="Indoor AC">Indoor AC</option>
+              <option value="Outdoor / Teras">Outdoor / Teras</option>
+              <option value="Meja WFC (Dekat Colokan)">Meja WFC (Dekat Colokan)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="booking-note" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Catatan Tambahan (Opsional)</label>
+          <input id="booking-note" type="text" maxlength="100" placeholder="Contoh: Sekalian pesan 2 Kopi Sanger & Kentang Goreng" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#2B6E82]">
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-[#2B6E82]/15">
+          <button id="btn-cancel-booking-modal" type="button" class="min-h-[44px] px-4 py-2 rounded-2xl border border-[#2B6E82]/30 bg-white text-[#1D4E5E] text-sm font-bold hover:bg-[#E6F2F5] cursor-pointer">Batal</button>
+          <button type="submit" class="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#2E7D5B] hover:bg-[#236146] text-white text-sm font-extrabold shadow-sm cursor-pointer">Kirim Booking via WA</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 7. MODAL RANDOMIZER ("BINGUNG MAU JAJAN / NGOPI?") ==================== -->
+  <div id="randomizer-modal" role="dialog" aria-modal="true" aria-labelledby="randomizer-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1A2830]/75 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-[#2B6E82]/25">
+      <div class="px-6 py-4 bg-[#2E7D5B] text-white flex items-center justify-between">
+        <div>
+          <h3 id="randomizer-modal-title" class="text-lg font-extrabold">Bingung Mau Jajan / Ngopi?</h3>
+          <p class="text-xs text-[#E8F5EF]">Biar sistem pilihkan kuliner atau kafe terbaik di Langsa!</p>
+        </div>
+        <button id="btn-close-randomizer" type="button" aria-label="Tutup Rekomendasi Acak" class="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-white hover:bg-[#236146] transition-colors cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 bg-[#FAF6EE]/60">
+        <!-- Pilihan Mood -->
+        <div>
+          <span class="block text-xs font-extrabold uppercase tracking-wider text-[#1D4E5E] mb-2">Pilih Suasana Hati Anda:</span>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-mood="all" class="mood-btn min-h-[44px] px-2.5 py-2 rounded-xl text-xs font-extrabold bg-[#D96B27] text-white cursor-pointer">Bebas / Acak</button>
+            <button type="button" data-mood="umkm" class="mood-btn min-h-[44px] px-2.5 py-2 rounded-xl text-xs font-bold bg-white border border-[#2B6E82]/25 text-[#1D4E5E] cursor-pointer">Lagi Lapar (UMKM)</button>
+            <button type="button" data-mood="cafe" class="mood-btn min-h-[44px] px-2.5 py-2 rounded-xl text-xs font-bold bg-white border border-[#2B6E82]/25 text-[#1D4E5E] cursor-pointer">Ngopi / Kafe</button>
+          </div>
+        </div>
+
+        <!-- Hasil Pilihan Acak (Dirender Aman via DOM API) -->
+        <div id="randomizer-result-box" class="p-5 rounded-2xl bg-white border-2 border-[#D96B27]/40 shadow-xs space-y-2.5">
+          <!-- Diisi via JavaScript -->
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-2.5">
+          <button id="btn-reroll-randomizer" type="button" class="w-full sm:w-1/2 min-h-[46px] px-4 py-2.5 rounded-2xl bg-[#2B6E82] hover:bg-[#1D4E5E] text-white text-sm font-extrabold transition-colors cursor-pointer">Acak Lagi</button>
+          <button id="btn-action-randomizer" type="button" class="w-full sm:w-1/2 min-h-[46px] px-4 py-2.5 rounded-2xl bg-[#D96B27] hover:bg-[#B85417] text-white text-sm font-extrabold transition-colors cursor-pointer">+ Masuk Keranjang</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. MODAL PENDAFTARAN MITRA UMKM & KAFE KOTA LANGSA ==================== -->
+  <div id="partner-modal" role="dialog" aria-modal="true" aria-labelledby="partner-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1A2830]/75 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#2B6E82]/25 max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 bg-[#2E7D5B] text-white flex items-center justify-between">
+        <div>
+          <h3 id="partner-modal-title" class="text-lg font-extrabold">Daftarkan Usaha UMKM / Kafe Anda</h3>
+          <p class="text-xs text-[#E8F5EF]">Gratis tampil di direktori warga &amp; wisatawan Kota Langsa</p>
+        </div>
+        <button id="btn-close-partner-modal" type="button" aria-label="Tutup Pendaftaran Mitra" class="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-white hover:bg-[#236146] transition-colors cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="partner-form" class="p-6 overflow-y-auto space-y-4 bg-[#FAF6EE]/60" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="partner-type" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Jenis Usaha <span class="text-[#D96B27]">*</span></label>
+            <select id="partner-type" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm font-bold text-[#1A2830] focus:border-[#2E7D5B] cursor-pointer">
+              <option value="UMKM Kuliner / Warung">UMKM Kuliner / Warung</option>
+              <option value="Kafe / Coffee Shop / Warkop">Kafe / Coffee Shop / Warkop</option>
+            </select>
+          </div>
+          <div>
+            <label for="partner-business-name" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Nama Usaha / Kafe <span class="text-[#D96B27]">*</span></label>
+            <input id="partner-business-name" type="text" maxlength="60" required placeholder="Contoh: Kupi Senja Langsa" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#2E7D5B]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="partner-owner-name" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Nama Pemilik / Pengelola <span class="text-[#D96B27]">*</span></label>
+            <input id="partner-owner-name" type="text" maxlength="50" required placeholder="Contoh: Bang Riza" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#2E7D5B]">
+          </div>
+          <div>
+            <label for="partner-wa" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">WhatsApp Aktif Usaha <span class="text-[#D96B27]">*</span></label>
+            <input id="partner-wa" type="tel" maxlength="16" required placeholder="6281234567890" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#2E7D5B]">
+          </div>
+        </div>
+
+        <div>
+          <label for="partner-address" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Alamat &amp; Kecamatan di Kota Langsa <span class="text-[#D96B27]">*</span></label>
+          <input id="partner-address" type="text" maxlength="120" required placeholder="Contoh: Jl. Lilawangsa, Kec. Langsa Baro" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#2E7D5B]">
+        </div>
+
+        <div>
+          <label for="partner-highlight" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Menu Andalan, Jam Buka &amp; Fasilitas <span class="text-[#D96B27]">*</span></label>
+          <textarea id="partner-highlight" rows="2" maxlength="180" required placeholder="Contoh: Buka 10.00-23.00 WIB. Menu andalan: Kopi Sanger & Mie Kepiting. Fasilitas: Wi-Fi kencang, area outdoor." class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#2E7D5B]"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-[#2B6E82]/15">
+          <button id="btn-cancel-partner-modal" type="button" class="min-h-[44px] px-4 py-2 rounded-2xl border border-[#2B6E82]/30 bg-white text-[#1D4E5E] text-sm font-bold hover:bg-[#E6F2F5] cursor-pointer">Batal</button>
+          <button type="submit" class="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#2E7D5B] hover:bg-[#236146] text-white text-sm font-extrabold shadow-sm cursor-pointer">Kirim Pendaftaran via WA</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 9. MODAL KELOLA MENU UMKM (UBAH STATUS READY/PO & HAPUS) ==================== -->
+  <div id="manage-menu-modal" role="dialog" aria-modal="true" aria-labelledby="manage-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1A2830]/75 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#2B6E82]/25 max-h-[88vh] flex flex-col">
+      <div class="px-6 py-4 bg-[#1D4E5E] text-white flex items-center justify-between">
+        <div>
+          <h3 id="manage-modal-title" class="text-lg font-extrabold">Kelola Status &amp; Menu UMKM</h3>
+          <p class="text-xs text-[#E6F2F5]">Ubah status Ready Stock / PO atau hapus menu kustom</p>
+        </div>
+        <button id="btn-close-manage-modal" type="button" aria-label="Tutup Kelola Menu" class="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-white hover:bg-[#2B6E82] transition-colors cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="manage-menu-list" class="p-6 overflow-y-auto space-y-3 bg-[#FAF6EE]/60 flex-1"></div>
+
+      <div class="px-6 py-4 bg-white border-t border-[#2B6E82]/15 flex items-center justify-between gap-3">
+        <button id="btn-manage-add-new" type="button" class="min-h-[44px] px-4 py-2 rounded-2xl bg-[#D96B27] hover:bg-[#B85417] text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer">+ Tambah Menu Baru</button>
+        <button id="btn-manage-done" type="button" class="min-h-[44px] px-5 py-2 rounded-2xl bg-[#2B6E82] hover:bg-[#1D4E5E] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 10. SLIDE-OVER DRAWER KERANJANG BELANJA UMKM ==================== -->
+  <div id="cart-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-[#1A2830]/70 backdrop-blur-xs">
+    <aside id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col border-l border-[#2B6E82]/25">
+      
+      <div class="px-5 py-4 bg-[#2B6E82] text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-[#FAF6EE]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <h2 id="cart-drawer-title" class="text-lg font-extrabold">Keranjang Kuliner</h2>
+        </div>
+        <button id="btn-close-cart" type="button" aria-label="Tutup Keranjang Belanja" class="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-white hover:bg-[#1D4E5E] transition-colors cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-5 bg-[#FAF6EE]/40">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#2B6E82]">Daftar Pesanan Anda</span>
+            <button id="btn-clear-cart" type="button" class="hidden min-h-[36px] px-2 text-xs font-extrabold text-rose-700 hover:underline cursor-pointer">Kosongkan</button>
+          </div>
+          <div id="cart-items-container" class="space-y-3"></div>
+        </div>
+
+        <form id="checkout-form" class="space-y-3.5 pt-4 border-t border-[#2B6E82]/20" novalidate>
+          <h3 class="text-sm font-extrabold text-[#1D4E5E]">Informasi Pengantaran (Kota Langsa)</h3>
+
+          <div>
+            <label for="customer-name" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Nama Pemesan <span class="text-[#D96B27]">*</span></label>
+            <input id="customer-name" type="text" maxlength="60" required placeholder="Contoh: Cut Putri" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#D96B27]">
+          </div>
+
+          <div>
+            <label for="delivery-zone" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Zona Kecamatan &amp; Estimasi Ongkir</label>
+            <select id="delivery-zone" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm font-bold text-[#1A2830] focus:border-[#D96B27] cursor-pointer">
+              <option value="5000">Langsa Kota / Gampong Jawa (+Rp5.000)</option>
+              <option value="8000">Langsa Barat / Kuala Langsa (+Rp8.000)</option>
+              <option value="8000">Langsa Baro / PB Seuleumak (+Rp8.000)</option>
+              <option value="10000">Langsa Lama / Langsa Timur (+Rp10.000)</option>
+              <option value="0">Ambil Sendiri di Warung (Rp0)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="customer-address" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Alamat Lengkap di Kota Langsa <span class="text-[#D96B27]">*</span></label>
+            <textarea id="customer-address" rows="2" maxlength="180" required placeholder="Contoh: Jl. Teuku Umar No. 12, Gampong Blang, Kec. Langsa Kota" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#D96B27]"></textarea>
+          </div>
+
+          <div>
+            <label for="customer-note" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Catatan Pesanan (Opsional)</label>
+            <input id="customer-note" type="text" maxlength="100" placeholder="Contoh: Pedas sedang, sambal dipisah" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm text-[#1A2830] focus:border-[#D96B27]">
+          </div>
+
+          <div>
+            <label for="wa-target-mode" class="block text-xs font-extrabold text-[#1D4E5E] mb-1">Tujuan Pesan WhatsApp</label>
+            <select id="wa-target-mode" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#2B6E82]/30 text-sm font-bold text-[#1A2830] focus:border-[#D96B27] cursor-pointer">
+              <option value="seller">Langsung ke WhatsApp Warung / Penjual</option>
+              <option value="admin">Admin Kurir Pusat Kulineran Langsa</option>
+            </select>
+          </div>
+        </form>
+      </div>
+
+      <div class="p-5 bg-[#FAF6EE] border-t border-[#2B6E82]/25 space-y-2.5">
+        <div class="flex items-center justify-between text-xs font-bold text-[#4C606B]">
+          <span>Subtotal Menu</span>
+          <span id="cart-items-subtotal">Rp0</span>
+        </div>
+        <div class="flex items-center justify-between text-xs font-bold text-[#4C606B]">
+          <span>Estimasi Ongkir Langsa</span>
+          <span id="cart-shipping-fee">Rp5.000</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-[#2B6E82]/15">
+          <span class="text-sm font-extrabold text-[#1A2830]">Total Pembayaran</span>
+          <span id="cart-grand-total" class="text-xl font-extrabold text-[#D96B27]">Rp0</span>
+        </div>
+
+        <button id="btn-checkout-wa" type="button" class="w-full inline-flex items-center justify-center gap-2.5 min-h-[48px] px-5 py-3 rounded-2xl bg-[#2E7D5B] hover:bg-[#236146] disabled:bg-slate-400 disabled:cursor-not-allowed text-white font-extrabold text-sm sm:text-base shadow-md transition-all cursor-pointer mt-1">
+          <span>Checkout via WhatsApp</span>
+        </button>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- ==================== 11. MODAL KONFIRMASI KUSTOM ==================== -->
+  <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-[#1A2830]/75 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-[#2B6E82]/25 space-y-4">
+      <h3 id="confirm-modal-title" class="text-lg font-extrabold text-[#1D4E5E]">Konfirmasi Tindakan</h3>
+      <p id="confirm-modal-desc" class="text-sm text-[#4C606B]">Apakah Anda yakin ingin melanjutkan?</p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="btn-confirm-cancel" type="button" class="min-h-[44px] px-4 py-2 rounded-2xl border border-[#2B6E82]/30 bg-white text-[#1D4E5E] text-sm font-bold hover:bg-[#E6F2F5] cursor-pointer">Batal</button>
+        <button id="btn-confirm-yes" type="button" class="min-h-[44px] px-4 py-2 rounded-2xl bg-[#D96B27] hover:bg-[#B85417] text-white text-sm font-extrabold cursor-pointer">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTAINER TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true" class="fixed bottom-4 right-4 z-[70] flex flex-col gap-2.5 max-w-xs sm:max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== LOGIKA JAVASCRIPT MODULAR & ANTI-XSS ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const PRODUCTS_STORAGE_KEY = 'kulineran_langsa_products_v3';
+      const CART_STORAGE_KEY = 'kulineran_langsa_cart_v3';
+      const ADMIN_LANGSA_WA = '6281234567890';
+
+      const ALLOWED_CATEGORIES = [
+        'Makanan Berat',
+        'Mie & Kuah',
+        'Kue & Camilan',
+        'Minuman Khas'
+      ];
+
+      function getCategoryVisualStyle(category) {
+        if (category === 'Makanan Berat') {
+          return { badgeClass: 'bg-[#D96B27] text-white', bgHex: '#9C4215', accentHex: '#F9D8C0' };
+        }
+        if (category === 'Mie & Kuah') {
+          return { badgeClass: 'bg-[#2B6E82] text-white', bgHex: '#1D4E5E', accentHex: '#D8EEF3' };
+        }
+        if (category === 'Kue & Camilan') {
+          return { badgeClass: 'bg-[#B45309] text-white', bgHex: '#78350F', accentHex: '#FDE68A' };
+        }
+        return { badgeClass: 'bg-[#2E7D5B] text-white', bgHex: '#1E563E', accentHex: '#D1FAE5' };
+      }
+
+      function buildFoodSvgFallback(title, category) {
+        const safeLabel = String(title || 'Kuliner Langsa')
+          .replace(/[<>&"']/g, '')
+          .slice(0, 26)
+          .toUpperCase();
+
+        const style = getCategoryVisualStyle(category);
+        let dishSvg = '';
+
+        if (category === 'Mie & Kuah') {
+          dishSvg =
+            '<path d="M115 152C115 200 285 200 285 152H115Z" fill="#FAF6EE"/>' +
+            '<path d="M135 142C155 122 175 152 195 132C215 112 235 152 265 135" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" fill="none"/>' +
+            '<circle cx="175" cy="126" r="12" fill="#D96B27"/>' +
+            '<circle cx="225" cy="126" r="12" fill="#2E7D5B"/>';
+        } else if (category === 'Minuman Khas') {
+          dishSvg =
+            '<rect x="150" y="86" width="100" height="120" rx="18" fill="#FAF6EE"/>' +
+            '<rect x="162" y="112" width="76" height="80" rx="10" fill="#5C3A21"/>' +
+            '<path d="M162 128Q200 144 238 128V112H162V128Z" fill="#EAD7C3"/>';
+        } else if (category === 'Kue & Camilan') {
+          dishSvg =
+            '<ellipse cx="200" cy="182" rx="95" ry="18" fill="#FAF6EE"/>' +
+            '<polygon points="200,94 140,174 260,174" fill="#F59E0B"/>' +
+            '<circle cx="200" cy="144" r="12" fill="#2E7D5B"/>';
+        } else {
+          dishSvg =
+            '<ellipse cx="200" cy="176" rx="102" ry="24" fill="#FAF6EE"/>' +
+            '<path d="M135 168C135 126 265 126 265 168H135Z" fill="#FFFBEB"/>' +
+            '<circle cx="176" cy="145" r="14" fill="#D96B27"/>' +
+            '<circle cx="224" cy="147" r="12" fill="#2E7D5B"/>';
+        }
+
+        const svgCode =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="270" viewBox="0 0 400 270">' +
+          '<rect width="400" height="270" fill="' + style.bgHex + '"/>' +
+          '<circle cx="200" cy="136" r="98" fill="' + style.accentHex + '" fill-opacity="0.18"/>' +
+          dishSvg +
+          '<text x="200" y="242" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" fill="#FAF6EE" text-anchor="middle">' +
+          safeLabel +
+          '</text></svg>';
+
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgCode);
+      }
+
+      function buildCafeSvgIllustration(cafeName, accentHex) {
+        const safeLabel = String(cafeName || 'Kafe Langsa')
+          .replace(/[<>&"']/g, '')
+          .slice(0, 26)
+          .toUpperCase();
+
+        const svgCode =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="440" height="260" viewBox="0 0 440 260">' +
+          '<rect width="440" height="260" fill="#1D4E5E"/>' +
+          '<circle cx="220" cy="128" r="96" fill="' + (accentHex || '#D96B27') + '" fill-opacity="0.22"/>' +
+          '<path d="M165 110H265V155C265 178 245 195 215 195C185 195 165 178 165 155V110Z" fill="#FAF6EE"/>' +
+          '<path d="M265 122H280C291 122 298 130 298 140C298 150 291 158 280 158H265" stroke="#FAF6EE" stroke-width="8" fill="none"/>' +
+          '<ellipse cx="215" cy="199" rx="68" ry="10" fill="#D96B27"/>' +
+          '<path d="M192 92C192 80 202 76 202 64" stroke="#E6F2F5" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M218 92C218 80 228 76 228 64" stroke="#E6F2F5" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+          '<text x="220" y="238" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" fill="#FAF6EE" text-anchor="middle">' +
+          safeLabel +
+          '</text></svg>';
+
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgCode);
+      }
+
+      // 8 Produk Kuliner UMKM Kota Langsa (Dengan Status Ready Stock / PO)
+      const INITIAL_PRODUCTS = [
+        {
+          id: 'KL-BASE-01',
+          isDefault: true,
+          name: 'Mie Kepiting Spesial Kuala Langsa',
+          shopName: 'Kedai Mie Bang Zul',
+          category: 'Mie & Kuah',
+          stockStatus: 'Ready Stock',
+          price: 35000,
+          whatsapp: '6281260112233',
+          description: 'Mie kuning kenyal dengan bumbu rempah Aceh dan kepiting bakau segar utuh dari Kuala Langsa. Lokasi: Jl. Ahmad Yani, Langsa Kota.',
+          imageUrl: buildFoodSvgFallback('Mie Kepiting Langsa', 'Mie & Kuah')
+        },
+        {
+          id: 'KL-BASE-02',
+          isDefault: true,
+          name: 'Sate Matang Kuah Kaldu Rempah',
+          shopName: 'Sate Matang Simpang Komodor',
+          category: 'Makanan Berat',
+          stockStatus: 'Ready Stock',
+          price: 28000,
+          whatsapp: '6281370223344',
+          description: 'Tusukan daging sapi empuk berbumbu ketumbar, disajikan dengan bumbu kacang gurih dan semangkuk kuah kaldu soto hangat.',
+          imageUrl: buildFoodSvgFallback('Sate Matang Langsa', 'Makanan Berat')
+        },
+        {
+          id: 'KL-BASE-03',
+          isDefault: true,
+          name: 'Kue Adee Meureudu Panggang Legit',
+          shopName: 'Dapur Kue Kak Nah Langsa',
+          category: 'Kue & Camilan',
+          stockStatus: 'Pre-Order (PO)',
+          price: 22000,
+          whatsapp: '6285261334455',
+          description: 'Kue bingkang panggang khas Aceh dengan taburan bawang goreng harum. Dipanggang fresh setiap pagi (PO H-1 / pagi hari).',
+          imageUrl: buildFoodSvgFallback('Kue Adee Khas Aceh', 'Kue & Camilan')
+        },
+        {
+          id: 'KL-BASE-04',
+          isDefault: true,
+          name: 'Kopi Sanger Arabika Gayo Dingin',
+          shopName: 'Warkop Kupi Pesisir Langsa',
+          category: 'Minuman Khas',
+          stockStatus: 'Ready Stock',
+          price: 15000,
+          whatsapp: '6282165445566',
+          description: 'Racikan kopi saring khas Aceh dengan perbandingan susu kental manis yang pas dan buih lembut menyegarkan.',
+          imageUrl: buildFoodSvgFallback('Kopi Sanger Aceh', 'Minuman Khas')
+        },
+        {
+          id: 'KL-BASE-05',
+          isDefault: true,
+          name: 'Nasi Gurih Ayam Tangkap & Asam Udeung',
+          shopName: 'Warung Pagi Gampong Jawa',
+          category: 'Makanan Berat',
+          stockStatus: 'Ready Stock',
+          price: 23000,
+          whatsapp: '6281269556677',
+          description: 'Nasi santan pulen harum daun pandan dengan ayam goreng daun kari renyah, telur balado, dan sambal ganja udang khas Aceh.',
+          imageUrl: buildFoodSvgFallback('Nasi Gurih Ayam Tangkap', 'Makanan Berat')
+        },
+        {
+          id: 'KL-BASE-06',
+          isDefault: true,
+          name: 'Mie Aceh Daging Sapi Tumis Basah',
+          shopName: 'Mie Aceh Simpang Remaja',
+          category: 'Mie & Kuah',
+          stockStatus: 'Ready Stock',
+          price: 25000,
+          whatsapp: '6285372667788',
+          description: 'Mie Aceh bumbu pekat dengan potongan daging sapi empuk, emping melinjo, acar bawang merah, dan perasan jeruk nipis.',
+          imageUrl: buildFoodSvgFallback('Mie Aceh Daging Tumis', 'Mie & Kuah')
+        },
+        {
+          id: 'KL-BASE-07',
+          isDefault: true,
+          name: 'Martabak Aceh Telur Bebek Kuah Kari',
+          shopName: 'Martabak Geurugok Langsa',
+          category: 'Kue & Camilan',
+          stockStatus: 'Ready Stock',
+          price: 20000,
+          whatsapp: '6281264778899',
+          description: 'Roti canai garing berbalut telur bebek kocok dan daun bawang, lengkap dengan siraman kuah kari rempah dan cabai rawit.',
+          imageUrl: buildFoodSvgFallback('Martabak Aceh Kari', 'Kue & Camilan')
+        },
+        {
+          id: 'KL-BASE-08',
+          isDefault: true,
+          name: 'Paket Snack Box Kue Tradisional (Isi 4)',
+          shopName: 'Katering Rumahan Ummi Langsa',
+          category: 'Kue & Camilan',
+          stockStatus: 'Pre-Order (PO)',
+          price: 18000,
+          whatsapp: '6282277889900',
+          description: 'Paket kotak kue khas Aceh (Timphan, Risol, Kue Adee, Pulut Panggang) untuk rapat kantor maupun acara keluarga di Kota Langsa.',
+          imageUrl: buildFoodSvgFallback('Snack Box Kue Aceh', 'Kue & Camilan')
+        }
+      ];
+
+      // 6 Data Rekomendasi Kafe & Warkop Hits di Kota Langsa
+      const LANGSA_CAFES = [
+        {
+          id: 'CAFE-01',
+          name: 'Kupi Rimba & Roastery Langsa',
+          district: 'Langsa Lama',
+          address: 'Jl. Perumnas Paya Bujok Seuleumak, Dekat Hutan Lindung Kota Langsa',
+          openHour: 9,
+          closeHour: 23,
+          hoursLabel: '09.00 – 23.00 WIB',
+          priceRange: 'Rp18.000 – Rp42.000 / orang',
+          signatureMenu: 'Sanger Espresso Gayo & Pisang Bakar Keju Gula Aren',
+          vibes: ['Outdoor / Senja', 'WFC / Wi-Fi Kencang', 'Ramah Keluarga'],
+          whatsapp: '628126110011',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hutan+Lindung+Kota+Langsa',
+          description: 'Kafe bernuansa asri rindang pepohonan dekat Hutan Lindung Langsa dengan area semi-outdoor luas, meja kerja bercolokan, dan biji kopi Gayo sangrai sendiri.',
+          imageUrl: buildCafeSvgIllustration('Kupi Rimba Langsa', '#2E7D5B')
+        },
+        {
+          id: 'CAFE-02',
+          name: 'Ruang Temu Coffee & Space',
+          district: 'Langsa Kota',
+          address: 'Jl. Ahmad Yani, Pusat Kota Langsa (Dekat Lapangan Merdeka)',
+          openHour: 8,
+          closeHour: 24,
+          hoursLabel: '08.00 – 24.00 WIB',
+          priceRange: 'Rp20.000 – Rp48.000 / orang',
+          signatureMenu: 'Kopi Susu Gula Aren Langsa & Chicken Katsu Curry',
+          vibes: ['WFC / Wi-Fi Kencang', 'Buka Larut'],
+          whatsapp: '628137220022',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lapangan+Merdeka+Kota+Langsa',
+          description: 'Spot favorit mahasiswa dan pekerja remote di pusat Kota Langsa. Dilengkapi ruang ber-AC tenang, Wi-Fi cepat 100 Mbps, dan colokan di setiap meja.',
+          imageUrl: buildCafeSvgIllustration('Ruang Temu Coffee', '#D96B27')
+        },
+        {
+          id: 'CAFE-03',
+          name: 'Senja Kuala Eatery & Coffee',
+          district: 'Langsa Barat',
+          address: 'Jl. Pelabuhan Kuala Langsa, Kec. Langsa Barat',
+          openHour: 15,
+          closeHour: 23,
+          hoursLabel: '15.00 – 23.00 WIB',
+          priceRange: 'Rp22.000 – Rp55.000 / orang',
+          signatureMenu: 'Es Kopi Kelapa Pesisir & Platter Seafood Goreng Renyah',
+          vibes: ['Outdoor / Senja', 'Live Music', 'Ramah Keluarga'],
+          whatsapp: '628526330033',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kuala+Langsa+Kota+Langsa',
+          description: 'Menikmati angin sepoi pesisir Kuala Langsa saat matahari terbenam sambil ditemani akustik live music setiap malam Jumat dan malam Minggu.',
+          imageUrl: buildCafeSvgIllustration('Senja Kuala Coffee', '#F59E0B')
+        },
+        {
+          id: 'CAFE-04',
+          name: 'Teras Lilawangsa Bistro & Kopi',
+          district: 'Langsa Baro',
+          address: 'Jl. Lilawangsa, Gampong Paya Bujok Tunong, Langsa Baro',
+          openHour: 10,
+          closeHour: 23,
+          hoursLabel: '10.00 – 23.00 WIB',
+          priceRange: 'Rp25.000 – Rp60.000 / orang',
+          signatureMenu: 'Matcha Latte Ceremonial & Nasi Goreng Rempah Aceh',
+          vibes: ['Ramah Keluarga', 'WFC / Wi-Fi Kencang'],
+          whatsapp: '628216440044',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jalan+Lilawangsa+Kota+Langsa',
+          description: 'Kafe dan bistro modern dengan interior hangat, area parkir luas, musholla nyaman, serta pilihan menu keluarga dari Western hingga masakan Aceh.',
+          imageUrl: buildCafeSvgIllustration('Teras Lilawangsa', '#2B6E82')
+        },
+        {
+          id: 'CAFE-05',
+          name: 'Warkop Modern Simpang Komodor',
+          district: 'Langsa Kota',
+          address: 'Simpang Komodor, Jl. Teuku Umar, Kec. Langsa Kota',
+          openHour: 7,
+          closeHour: 24,
+          hoursLabel: '07.00 – 01.00 WIB',
+          priceRange: 'Rp12.000 – Rp30.000 / orang',
+          signatureMenu: 'Kopi Saring Tarik Aceh & Martabak Telur Kuah Kari',
+          vibes: ['Buka Larut', 'Live Music'],
+          whatsapp: '628537550055',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jalan+Teuku+Umar+Kota+Langsa',
+          description: 'Perpaduan warkop klasik Aceh dan kafe modern yang buka hingga dini hari. Tempat berkumpul komunitas Langsa dengan sajian kopi saring dan camilan hangat.',
+          imageUrl: buildCafeSvgIllustration('Warkop Simpang Komodor', '#D96B27')
+        },
+        {
+          id: 'CAFE-06',
+          name: 'Kebun Kopi Blang Paseh',
+          district: 'Langsa Kota',
+          address: 'Gampong Blang Paseh, Kec. Langsa Kota',
+          openHour: 11,
+          closeHour: 23,
+          hoursLabel: '11.00 – 23.00 WIB',
+          priceRange: 'Rp18.000 – Rp40.000 / orang',
+          signatureMenu: 'V60 Gayo Wine Process & Roti Cane Cokelat Keju',
+          vibes: ['Outdoor / Senja', 'WFC / Wi-Fi Kencang'],
+          whatsapp: '628227660066',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Blang+Paseh+Kota+Langsa',
+          description: 'Halaman taman terbuka yang tenang di tengah kota dengan lampion hangat di malam hari, cocok untuk diskusi santai maupun mengerjakan tugas.',
+          imageUrl: buildCafeSvgIllustration('Kebun Kopi Blang Paseh', '#2E7D5B')
+        }
+      ];
+
+      // State Aplikasi
+      let state = {
+        activeMode: 'umkm',
+        products: [],
+        cart: [],
+        // Filter UMKM
+        searchQuery: '',
+        selectedCategory: 'Semua',
+        selectedStockFilter: 'Semua',
+        sortBy: 'newest',
+        // Filter Kafe
+        cafeSearchQuery: '',
+        selectedDistrict: 'Semua',
+        selectedCafeStatus: 'Semua',
+        selectedVibe: 'Semua',
+        // Booking & Randomizer
+        activeBookingCafe: null,
+        randomizerMood: 'all',
+        currentRandomPick: null,
+        pendingConfirmAction: null
+      };
+
+      // Referensi Elemen DOM
+      const dom = {
+        // Mode Switcher
+        tabModeUmkm: document.getElementById('tab-mode-umkm'),
+        tabModeCafe: document.getElementById('tab-mode-cafe'),
+        panelUmkm: document.getElementById('panel-umkm'),
+        panelCafe: document.getElementById('panel-cafe'),
+        sectionEyebrow: document.getElementById('section-eyebrow'),
+        sectionMainTitle: document.getElementById('section-main-title'),
+        // UMKM DOM
+        productGrid: document.getElementById('product-grid'),
+        emptyState: document.getElementById('empty-state'),
+        productCountInfo: document.getElementById('product-count-info'),
+        heroStatProducts: document.getElementById('hero-stat-products'),
+        searchInput: document.getElementById('search-input'),
+        stockFilterSelect: document.getElementById('stock-filter-select'),
+        sortSelect: document.getElementById('sort-select'),
+        categoryFilters: document.getElementById('category-filters'),
+        btnResetFilter: document.getElementById('btn-reset-filter'),
+        // Cafe DOM
+        cafeGrid: document.getElementById('cafe-grid'),
+        cafeEmptyState: document.getElementById('cafe-empty-state'),
+        cafeCountInfo: document.getElementById('cafe-count-info'),
+        heroStatCafes: document.getElementById('hero-stat-cafes'),
+        cafeSearchInput: document.getElementById('cafe-search-input'),
+        cafeDistrictSelect: document.getElementById('cafe-district-select'),
+        cafeStatusSelect: document.getElementById('cafe-status-select'),
+        cafeVibeFilters: document.getElementById('cafe-vibe-filters'),
+        btnResetCafeFilter: document.getElementById('btn-reset-cafe-filter'),
+        // Modal Tambah Menu UMKM
+        addProductModal: document.getElementById('add-product-modal'),
+        addProductForm: document.getElementById('add-product-form'),
+        btnOpenAddModal: document.getElementById('btn-open-add-modal'),
+        btnMobileAddModal: document.getElementById('btn-mobile-add-modal'),
+        btnCloseAddModal: document.getElementById('btn-close-add-modal'),
+        btnCancelAddModal: document.getElementById('btn-cancel-add-modal'),
+        inputFoodName: document.getElementById('input-food-name'),
+        inputShopName: document.getElementById('input-shop-name'),
+        inputCategory: document.getElementById('input-category'),
+        inputPrice: document.getElementById('input-price'),
+        inputStockStatus: document.getElementById('input-stock-status'),
+        inputWaNumber: document.getElementById('input-wa-number'),
+        inputImageUrl: document.getElementById('input-image-url'),
+        inputDescription: document.getElementById('input-description'),
+        // Modal Booking Meja Kafe
+        bookingCafeModal: document.getElementById('booking-cafe-modal'),
+        bookingCafeSubtitle: document.getElementById('booking-cafe-subtitle'),
+        bookingCafeForm: document.getElementById('booking-cafe-form'),
+        btnCloseBookingModal: document.getElementById('btn-close-booking-modal'),
+        btnCancelBookingModal: document.getElementById('btn-cancel-booking-modal'),
+        bookingGuestName: document.getElementById('booking-guest-name'),
+        bookingDate: document.getElementById('booking-date'),
+        bookingTime: document.getElementById('booking-time'),
+        bookingPax: document.getElementById('booking-pax'),
+        bookingArea: document.getElementById('booking-area'),
+        bookingNote: document.getElementById('booking-note'),
+        // Modal Randomizer
+        randomizerModal: document.getElementById('randomizer-modal'),
+        btnOpenRandomizer: document.getElementById('btn-open-randomizer'),
+        btnCloseRandomizer: document.getElementById('btn-close-randomizer'),
+        randomizerResultBox: document.getElementById('randomizer-result-box'),
+        btnRerollRandomizer: document.getElementById('btn-reroll-randomizer'),
+        btnActionRandomizer: document.getElementById('btn-action-randomizer'),
+        // Modal Pendaftaran Mitra
+        partnerModal: document.getElementById('partner-modal'),
+        partnerForm: document.getElementById('partner-form'),
+        btnOpenPartnerModal: document.getElementById('btn-open-partner-modal'),
+        btnMobilePartnerModal: document.getElementById('btn-mobile-partner-modal'),
+        btnCardPartner: document.getElementById('btn-card-partner'),
+        btnFooterPartner: document.getElementById('btn-footer-partner'),
+        btnClosePartnerModal: document.getElementById('btn-close-partner-modal'),
+        btnCancelPartnerModal: document.getElementById('btn-cancel-partner-modal'),
+        partnerType: document.getElementById('partner-type'),
+        partnerBusinessName: document.getElementById('partner-business-name'),
+        partnerOwnerName: document.getElementById('partner-owner-name'),
+        partnerWa: document.getElementById('partner-wa'),
+        partnerAddress: document.getElementById('partner-address'),
+        partnerHighlight: document.getElementById('partner-highlight'),
+        // Modal Kelola Menu
+        manageMenuModal: document.getElementById('manage-menu-modal'),
+        manageMenuList: document.getElementById('manage-menu-list'),
+        btnOpenManageModal: document.getElementById('btn-open-manage-modal'),
+        btnMobileManageModal: document.getElementById('btn-mobile-manage-modal'),
+        btnCloseManageModal: document.getElementById('btn-close-manage-modal'),
+        btnManageAddNew: document.getElementById('btn-manage-add-new'),
+        btnManageDone: document.getElementById('btn-manage-done'),
+        // Keranjang Belanja
+        cartBadge: document.getElementById('cart-badge'),
+        btnOpenCart: document.getElementById('btn-open-cart'),
+        btnCloseCart: document.getElementById('btn-close-cart'),
+        cartDrawerBackdrop: document.getElementById('cart-drawer-backdrop'),
+        cartItemsContainer: document.getElementById('cart-items-container'),
+        cartItemsSubtotal: document.getElementById('cart-items-subtotal'),
+        cartShippingFee: document.getElementById('cart-shipping-fee'),
+        cartGrandTotal: document.getElementById('cart-grand-total'),
+        btnClearCart: document.getElementById('btn-clear-cart'),
+        btnCheckoutWa: document.getElementById('btn-checkout-wa'),
+        customerName: document.getElementById('customer-name'),
+        deliveryZone: document.getElementById('delivery-zone'),
+        customerAddress: document.getElementById('customer-address'),
+        customerNote: document.getElementById('customer-note'),
+        waTargetMode: document.getElementById('wa-target-mode'),
+        // Modal Konfirmasi
+        confirmModal: document.getElementById('confirm-modal'),
+        confirmModalTitle: document.getElementById('confirm-modal-title'),
+        confirmModalDesc: document.getElementById('confirm-modal-desc'),
+        btnConfirmCancel: document.getElementById('btn-confirm-cancel'),
+        btnConfirmYes: document.getElementById('btn-confirm-yes'),
+        // Mobile Nav
+        btnMobileMenu: document.getElementById('btn-mobile-menu'),
+        mobileNavDrawer: document.getElementById('mobile-nav-drawer'),
+        iconMenuOpen: document.getElementById('icon-menu-open'),
+        iconMenuClose: document.getElementById('icon-menu-close'),
+        // Toast
+        toastContainer: document.getElementById('toast-container')
+      };
+
+      function formatRupiah(num) {
+        const val = Number(num) || 0;
+        return new Intl.NumberFormat('id-ID', {
+          style: 'currency',
+          currency: 'IDR',
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 0
+        }).format(val);
+      }
+
+      function sanitizeText(raw, maxLength) {
+        if (typeof raw !== 'string') return '';
+        return raw
+          .replace(/[\u0000-\u001F\u007F<>]/g, '')
+          .trim()
+          .slice(0, maxLength || 120);
+      }
+
+      function normalizeWhatsAppNumber(raw) {
+        const digits = String(raw || '').replace(/\D/g, '');
+        if (digits.startsWith('08')) return '62' + digits.slice(1);
+        if (digits.startsWith('8')) return '62' + digits;
+        return digits;
+      }
+
+      function isValidWhatsAppNumber(normalized) {
+        return /^628[0-9]{8,13}$/.test(normalized);
+      }
+
+      function validateSafeImageUrl(rawUrl, fallbackTitle, fallbackCategory) {
+        const trimmed = String(rawUrl || '').trim();
+        if (!trimmed) return buildFoodSvgFallback(fallbackTitle, fallbackCategory);
+        if (trimmed.startsWith('data:image/svg+xml')) return trimmed;
+        try {
+          const parsed = new URL(trimmed);
+          if (parsed.protocol === 'https:') return parsed.href;
+        } catch (err) {
+          // Gunakan SVG fallback lokal
+        }
+        return buildFoodSvgFallback(fallbackTitle, fallbackCategory);
+      }
+
+      function isCafeOpenNow(cafe) {
+        const currentHour = new Date().getHours();
+        return currentHour >= cafe.openHour && currentHour < cafe.closeHour;
+      }
+
+      function showToast(message, variant) {
+        const toast = document.createElement('div');
+        const isError = variant === 'error';
+        toast.className =
+          'toast-item pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-xl border text-sm font-bold ' +
+          (isError
+            ? 'bg-rose-900 text-white border-rose-700'
+            : 'bg-[#1D4E5E] text-[#FAF6EE] border-[#D96B27]');
+
+        const indicator = document.createElement('span');
+        indicator.className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (isError ? 'bg-rose-300' : 'bg-[#D96B27]');
+
+        const msgSpan = document.createElement('span');
+        msgSpan.textContent = message;
+
+        toast.appendChild(indicator);
+        toast.appendChild(msgSpan);
+        dom.toastContainer.appendChild(toast);
+
+        window.setTimeout(function () {
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 3400);
+      }
+
+      function openCustomConfirm(title, desc, onConfirm) {
+        dom.confirmModalTitle.textContent = title;
+        dom.confirmModalDesc.textContent = desc;
+        state.pendingConfirmAction = onConfirm;
+        dom.confirmModal.classList.remove('hidden');
+        dom.confirmModal.classList.add('flex');
+      }
+
+      function closeCustomConfirm() {
+        state.pendingConfirmAction = null;
+        dom.confirmModal.classList.add('hidden');
+        dom.confirmModal.classList.remove('flex');
+      }
+
+      /**
+       * Switch Mode antara Katalog UMKM & Direktori Kafe Langsa
+       */
+      function switchExplorationMode(mode) {
+        state.activeMode = mode === 'cafe' ? 'cafe' : 'umkm';
+
+        if (state.activeMode === 'umkm') {
+          dom.tabModeUmkm.className = 'min-h-[44px] px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#D96B27] text-white shadow-xs transition-all cursor-pointer';
+          dom.tabModeUmkm.setAttribute('aria-selected', 'true');
+          dom.tabModeCafe.className = 'min-h-[44px] px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-[#1D4E5E] hover:bg-[#E6F2F5] transition-all cursor-pointer';
+          dom.tabModeCafe.setAttribute('aria-selected', 'false');
+
+          dom.panelUmkm.classList.remove('hidden');
+          dom.panelCafe.classList.add('hidden');
+          dom.sectionMainTitle.textContent = 'Ragam Menu Pilihan UMKM';
+        } else {
+          dom.tabModeCafe.className = 'min-h-[44px] px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#2B6E82] text-white shadow-xs transition-all cursor-pointer';
+          dom.tabModeCafe.setAttribute('aria-selected', 'true');
+          dom.tabModeUmkm.className = 'min-h-[44px] px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-[#1D4E5E] hover:bg-[#E6F2F5] transition-all cursor-pointer';
+          dom.tabModeUmkm.setAttribute('aria-selected', 'false');
+
+          dom.panelCafe.classList.remove('hidden');
+          dom.panelUmkm.classList.add('hidden');
+          dom.sectionMainTitle.textContent = 'Direktori & Rekomendasi Kafe Langsa';
+        }
+      }
+
+      /**
+       * Storage Management UMKM & Keranjang
+       */
+      function loadProductsFromStorage() {
+        try {
+          const raw = window.localStorage.getItem(PRODUCTS_STORAGE_KEY);
+          if (!raw) return INITIAL_PRODUCTS.slice();
+
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed) || parsed.length === 0) return INITIAL_PRODUCTS.slice();
+
+          const validated = [];
+          parsed.forEach(function (item) {
+            if (
+              item &&
+              typeof item === 'object' &&
+              typeof item.id === 'string' &&
+              typeof item.name === 'string' &&
+              typeof item.shopName === 'string' &&
+              ALLOWED_CATEGORIES.includes(item.category) &&
+              typeof item.price === 'number' &&
+              item.price >= 1000 &&
+              isValidWhatsAppNumber(normalizeWhatsAppNumber(item.whatsapp))
+            ) {
+              const cleanName = sanitizeText(item.name, 60);
+              const cleanShop = sanitizeText(item.shopName, 50);
+              validated.push({
+                id: sanitizeText(item.id, 30),
+                isDefault: Boolean(item.isDefault),
+                name: cleanName,
+                shopName: cleanShop,
+                category: item.category,
+                stockStatus: item.stockStatus === 'Pre-Order (PO)' ? 'Pre-Order (PO)' : 'Ready Stock',
+                price: Math.round(item.price),
+                whatsapp: normalizeWhatsAppNumber(item.whatsapp),
+                description: sanitizeText(item.description || 'Kuliner khas Kota Langsa.', 180),
+                imageUrl: validateSafeImageUrl(item.imageUrl, cleanName, item.category)
+              });
+            }
+          });
+
+          return validated.length > 0 ? validated : INITIAL_PRODUCTS.slice();
+        } catch (err) {
+          return INITIAL_PRODUCTS.slice();
+        }
+      }
+
+      function saveProductsToStorage() {
+        try {
+          window.localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(state.products));
+        } catch (err) {
+          // Tangani secara aman
+        }
+      }
+
+      function loadCartFromStorage() {
+        try {
+          const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+
+          const validIds = new Set(state.products.map(function (p) { return p.id; }));
+          const cleanCart = [];
+
+          parsed.forEach(function (entry) {
+            if (
+              entry &&
+              typeof entry === 'object' &&
+              typeof entry.id === 'string' &&
+              validIds.has(entry.id) &&
+              Number.isInteger(entry.qty) &&
+              entry.qty > 0 &&
+              entry.qty <= 99
+            ) {
+              cleanCart.push({ id: entry.id, qty: entry.qty });
+            }
+          });
+
+          return cleanCart;
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveCartToStorage() {
+        try {
+          window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
+        } catch (err) {
+          // Tangani secara aman
+        }
+      }
+
+      /**
+       * Render Kartu Produk UMKM (100% DOM API + textContent)
+       */
+      function getFilteredProducts() {
+        const kw = state.searchQuery.toLowerCase();
+
+        const result = state.products.filter(function (prod) {
+          const matchCat = state.selectedCategory === 'Semua' || prod.category === state.selectedCategory;
+          const matchStock = state.selectedStockFilter === 'Semua' || prod.stockStatus === state.selectedStockFilter;
+          const matchSearch =
+            !kw ||
+            prod.name.toLowerCase().includes(kw) ||
+            prod.shopName.toLowerCase().includes(kw) ||
+            prod.category.toLowerCase().includes(kw) ||
+            prod.description.toLowerCase().includes(kw);
+          return matchCat && matchStock && matchSearch;
+        });
+
+        if (state.sortBy === 'price-asc') {
+          result.sort(function (a, b) { return a.price - b.price; });
+        } else if (state.sortBy === 'price-desc') {
+          result.sort(function (a, b) { return b.price - a.price; });
+        }
+
+        return result;
+      }
+
+      function renderProducts() {
+        const items = getFilteredProducts();
+
+        while (dom.productGrid.firstChild) {
+          dom.productGrid.removeChild(dom.productGrid.firstChild);
+        }
+
+        dom.productCountInfo.textContent = 'Menampilkan ' + items.length + ' dari ' + state.products.length + ' menu UMKM';
+        dom.heroStatProducts.textContent = state.products.length + '+';
+
+        if (items.length === 0) {
+          dom.productGrid.classList.add('hidden');
+          dom.emptyState.classList.remove('hidden');
+          return;
+        }
+
+        dom.productGrid.classList.remove('hidden');
+        dom.emptyState.classList.add('hidden');
+
+        items.forEach(function (product) {
+          const catStyle = getCategoryVisualStyle(product.category);
+          const isPO = product.stockStatus === 'Pre-Order (PO)';
+
+          const card = document.createElement('article');
+          card.className = 'product-card rounded-3xl overflow-hidden shadow-xs flex flex-col justify-between';
+
+          const topWrap = document.createElement('div');
+
+          const imgBox = document.createElement('div');
+          imgBox.className = 'relative aspect-[16/11] bg-[#E6F2F5] overflow-hidden';
+
+          const img = document.createElement('img');
+          img.src = product.imageUrl;
+          img.alt = product.name;
+          img.loading = 'lazy';
+          img.className = 'w-full h-full object-cover';
+          img.addEventListener('error', function () {
+            img.src = buildFoodSvgFallback(product.name, product.category);
+          });
+
+          const badgeCat = document.createElement('span');
+          badgeCat.className = 'absolute top-3 left-3 px-3 py-1 rounded-xl text-xs font-extrabold shadow-sm ' + catStyle.badgeClass;
+          badgeCat.textContent = product.category;
+
+          const badgeStock = document.createElement('span');
+          badgeStock.className = isPO
+            ? 'absolute bottom-3 right-3 px-2.5 py-0.5 rounded-lg bg-amber-600 text-white text-[11px] font-extrabold shadow-xs'
+            : 'absolute bottom-3 right-3 px-2.5 py-0.5 rounded-lg bg-[#2E7D5B] text-white text-[11px] font-extrabold shadow-xs';
+          badgeStock.textContent = product.stockStatus;
+
+          imgBox.appendChild(img);
+          imgBox.appendChild(badgeCat);
+          imgBox.appendChild(badgeStock);
+
+          const bodyBox = document.createElement('div');
+          bodyBox.className = 'p-4 sm:p-5 space-y-2';
+
+          const shopNameSpan = document.createElement('span');
+          shopNameSpan.className = 'block text-xs font-bold text-[#2B6E82] truncate';
+          shopNameSpan.textContent = product.shopName;
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'text-base sm:text-lg font-extrabold text-[#1A2830] leading-snug';
+          titleEl.textContent = product.name;
+
+          const descEl = document.createElement('p');
+          descEl.className = 'text-xs sm:text-sm text-[#4C606B] line-clamp-2 leading-relaxed';
+          descEl.textContent = product.description;
+
+          bodyBox.appendChild(shopNameSpan);
+          bodyBox.appendChild(titleEl);
+          bodyBox.appendChild(descEl);
+
+          topWrap.appendChild(imgBox);
+          topWrap.appendChild(bodyBox);
+
+          const footerBox = document.createElement('div');
+          footerBox.className = 'px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-[#2B6E82]/10 flex items-center justify-between gap-2.5';
+
+          const priceBox = document.createElement('div');
+          const priceLabel = document.createElement('span');
+          priceLabel.className = 'block text-[11px] font-bold text-[#4C606B]';
+          priceLabel.textContent = 'Harga';
+
+          const priceVal = document.createElement('span');
+          priceVal.className = 'text-base sm:text-lg font-extrabold text-[#D96B27]';
+          priceVal.textContent = formatRupiah(product.price);
+
+          priceBox.appendChild(priceLabel);
+          priceBox.appendChild(priceVal);
+
+          const btnAdd = document.createElement('button');
+          btnAdd.type = 'button';
+          btnAdd.dataset.addProductId = product.id;
+          btnAdd.className = 'min-h-[44px] px-3.5 sm:px-4 py-2 rounded-2xl bg-[#D96B27] hover:bg-[#B85417] active:scale-95 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-all cursor-pointer shrink-0';
+          btnAdd.textContent = '+ Keranjang';
+
+          footerBox.appendChild(priceBox);
+          footerBox.appendChild(btnAdd);
+
+          card.appendChild(topWrap);
+          card.appendChild(footerBox);
+
+          dom.productGrid.appendChild(card);
+        });
+      }
+
+      /**
+       * Render Direktori Rekomendasi Kafe Langsa (100% DOM API + textContent)
+       */
+      function getFilteredCafes() {
+        const kw = state.cafeSearchQuery.toLowerCase();
+
+        return LANGSA_CAFES.filter(function (cafe) {
+          const matchDistrict = state.selectedDistrict === 'Semua' || cafe.district === state.selectedDistrict;
+          const matchVibe = state.selectedVibe === 'Semua' || cafe.vibes.includes(state.selectedVibe);
+          const matchOpen = state.selectedCafeStatus === 'Semua' || isCafeOpenNow(cafe);
+          const matchSearch =
+            !kw ||
+            cafe.name.toLowerCase().includes(kw) ||
+            cafe.district.toLowerCase().includes(kw) ||
+            cafe.address.toLowerCase().includes(kw) ||
+            cafe.signatureMenu.toLowerCase().includes(kw) ||
+            cafe.description.toLowerCase().includes(kw);
+
+          return matchDistrict && matchVibe && matchOpen && matchSearch;
+        });
+      }
+
+      function renderCafes() {
+        const cafes = getFilteredCafes();
+
+        while (dom.cafeGrid.firstChild) {
+          dom.cafeGrid.removeChild(dom.cafeGrid.firstChild);
+        }
+
+        dom.cafeCountInfo.textContent = 'Menampilkan ' + cafes.length + ' dari ' + LANGSA_CAFES.length + ' kafe di Kota Langsa';
+        dom.heroStatCafes.textContent = LANGSA_CAFES.length + '+';
+
+        if (cafes.length === 0) {
+          dom.cafeGrid.classList.add('hidden');
+          dom.cafeEmptyState.classList.remove('hidden');
+          return;
+        }
+
+        dom.cafeGrid.classList.remove('hidden');
+        dom.cafeEmptyState.classList.add('hidden');
+
+        cafes.forEach(function (cafe) {
+          const openNow = isCafeOpenNow(cafe);
+
+          const card = document.createElement('article');
+          card.className = 'product-card rounded-3xl overflow-hidden shadow-xs flex flex-col justify-between';
+
+          const topWrap = document.createElement('div');
+
+          // Banner Kafe + Kecamatan + Status Buka/Tutup
+          const imgBox = document.createElement('div');
+          imgBox.className = 'relative aspect-[16/10] bg-[#1D4E5E] overflow-hidden';
+
+          const img = document.createElement('img');
+          img.src = cafe.imageUrl;
+          img.alt = cafe.name;
+          img.loading = 'lazy';
+          img.className = 'w-full h-full object-cover';
+
+          const badgeDistrict = document.createElement('span');
+          badgeDistrict.className = 'absolute top-3 left-3 px-3 py-1 rounded-xl bg-[#2B6E82] text-white text-xs font-extrabold shadow-sm';
+          badgeDistrict.textContent = 'Kec. ' + cafe.district;
+
+          const badgeStatus = document.createElement('span');
+          badgeStatus.className = openNow
+            ? 'absolute top-3 right-3 px-2.5 py-1 rounded-xl bg-[#2E7D5B] text-white text-xs font-extrabold shadow-sm'
+            : 'absolute top-3 right-3 px-2.5 py-1 rounded-xl bg-slate-800/90 text-slate-100 text-xs font-bold shadow-sm';
+          badgeStatus.textContent = openNow ? 'Buka Sekarang' : 'Tutup (' + cafe.hoursLabel + ')';
+
+          imgBox.appendChild(img);
+          imgBox.appendChild(badgeDistrict);
+          imgBox.appendChild(badgeStatus);
+
+          // Detail Kafe
+          const bodyBox = document.createElement('div');
+          bodyBox.className = 'p-5 space-y-3';
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'text-lg sm:text-xl font-extrabold text-[#1A2830] leading-snug';
+          titleEl.textContent = cafe.name;
+
+          const addrEl = document.createElement('p');
+          addrEl.className = 'text-xs font-semibold text-[#4C606B]';
+          addrEl.textContent = cafe.address + ' • Jam: ' + cafe.hoursLabel;
+
+          // Vibe Tags
+          const vibesRow = document.createElement('div');
+          vibesRow.className = 'flex flex-wrap gap-1.5';
+          cafe.vibes.forEach(function (vibe) {
+            const tag = document.createElement('span');
+            tag.className = 'px-2.5 py-1 rounded-lg bg-[#E6F2F5] text-[#1D4E5E] text-[11px] font-extrabold';
+            tag.textContent = vibe;
+            vibesRow.appendChild(tag);
+          });
+
+          // Kotak Signature Menu & Estimasi Harga
+          const sigBox = document.createElement('div');
+          sigBox.className = 'p-3 rounded-2xl bg-[#FFF3EB] border border-[#D96B27]/20 space-y-1';
+
+          const sigLabel = document.createElement('span');
+          sigLabel.className = 'block text-[11px] font-extrabold uppercase tracking-wider text-[#D96B27]';
+          sigLabel.textContent = 'Menu Wajib Coba (Signature)';
+
+          const sigVal = document.createElement('p');
+          sigVal.className = 'text-xs sm:text-sm font-extrabold text-[#1A2830]';
+          sigVal.textContent = cafe.signatureMenu;
+
+          const priceEst = document.createElement('p');
+          priceEst.className = 'text-xs font-bold text-[#4C606B]';
+          priceEst.textContent = 'Estimasi: ' + cafe.priceRange;
+
+          sigBox.appendChild(sigLabel);
+          sigBox.appendChild(sigVal);
+          sigBox.appendChild(priceEst);
+
+          const descEl = document.createElement('p');
+          descEl.className = 'text-xs sm:text-sm text-[#4C606B] leading-relaxed';
+          descEl.textContent = cafe.description;
+
+          bodyBox.appendChild(titleEl);
+          bodyBox.appendChild(addrEl);
+          bodyBox.appendChild(vibesRow);
+          bodyBox.appendChild(sigBox);
+          bodyBox.appendChild(descEl);
+
+          topWrap.appendChild(imgBox);
+          topWrap.appendChild(bodyBox);
+
+          // Footer Aksi Kafe: Buka Google Maps & Booking Meja WA
+          const footerBox = document.createElement('div');
+          footerBox.className = 'px-5 pb-5 pt-3 border-t border-[#2B6E82]/15 grid grid-cols-2 gap-2.5';
+
+          const mapLink = document.createElement('a');
+          mapLink.href = cafe.mapsUrl;
+          mapLink.target = '_blank';
+          mapLink.rel = 'noopener noreferrer';
+          mapLink.className = 'inline-flex items-center justify-center min-h-[44px] px-3 py-2 rounded-2xl border border-[#2B6E82]/35 bg-[#FAF6EE] hover:bg-[#E6F2F5] text-[#1D4E5E] text-xs sm:text-sm font-extrabold transition-colors';
+          mapLink.textContent = 'Google Maps';
+
+          const btnBook = document.createElement('button');
+          btnBook.type = 'button';
+          btnBook.dataset.bookCafeId = cafe.id;
+          btnBook.className = 'inline-flex items-center justify-center min-h-[44px] px-3 py-2 rounded-2xl bg-[#2E7D5B] hover:bg-[#236146] text-white text-xs sm:text-sm font-extrabold shadow-xs transition-colors cursor-pointer';
+          btnBook.textContent = 'Booking Meja';
+
+          footerBox.appendChild(mapLink);
+          footerBox.appendChild(btnBook);
+
+          card.appendChild(topWrap);
+          card.appendChild(footerBox);
+
+          dom.cafeGrid.appendChild(card);
+        });
+      }
+
+      /**
+       * Fitur Randomizer ("Bingung Mau Jajan / Ngopi?")
+       */
+      function rollRandomRecommendation() {
+        let pool = [];
+        if (state.randomizerMood === 'umkm') {
+          pool = state.products.map(function (p) { return { kind: 'umkm', item: p }; });
+        } else if (state.randomizerMood === 'cafe') {
+          pool = LANGSA_CAFES.map(function (c) { return { kind: 'cafe', item: c }; });
+        } else {
+          pool = state.products
+            .map(function (p) { return { kind: 'umkm', item: p }; })
+            .concat(LANGSA_CAFES.map(function (c) { return { kind: 'cafe', item: c }; }));
+        }
+
+        if (pool.length === 0) return;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        state.currentRandomPick = pick;
+
+        while (dom.randomizerResultBox.firstChild) {
+          dom.randomizerResultBox.removeChild(dom.randomizerResultBox.firstChild);
+        }
+
+        const badge = document.createElement('span');
+        badge.className = pick.kind === 'umkm'
+          ? 'inline-block px-3 py-1 rounded-xl bg-[#D96B27] text-white text-xs font-extrabold'
+          : 'inline-block px-3 py-1 rounded-xl bg-[#2B6E82] text-white text-xs font-extrabold';
+        badge.textContent = pick.kind === 'umkm' ? 'Rekomendasi Kuliner UMKM' : 'Rekomendasi Kafe Langsa';
+
+        const title = document.createElement('h4');
+        title.className = 'text-lg font-extrabold text-[#1A2830]';
+        title.textContent = pick.item.name;
+
+        const sub = document.createElement('p');
+        sub.className = 'text-xs font-bold text-[#2B6E82]';
+        sub.textContent = pick.kind === 'umkm'
+          ? pick.item.shopName + ' • ' + formatRupiah(pick.item.price) + ' (' + pick.item.stockStatus + ')'
+          : 'Kec. ' + pick.item.district + ' • ' + pick.item.priceRange;
+
+        const desc = document.createElement('p');
+        desc.className = 'text-xs sm:text-sm text-[#4C606B] leading-relaxed';
+        desc.textContent = pick.kind === 'umkm'
+          ? pick.item.description
+          : 'Signature: ' + pick.item.signatureMenu;
+
+        dom.randomizerResultBox.appendChild(badge);
+        dom.randomizerResultBox.appendChild(title);
+        dom.randomizerResultBox.appendChild(sub);
+        dom.randomizerResultBox.appendChild(desc);
+
+        dom.btnActionRandomizer.textContent = pick.kind === 'umkm' ? '+ Masuk Keranjang' : 'Booking Meja Kafe';
+      }
+
+      /**
+       * Modal Kelola Menu UMKM (Ubah Status Ready/PO & Hapus Kustom)
+       */
+      function renderManageMenuList() {
+        while (dom.manageMenuList.firstChild) {
+          dom.manageMenuList.removeChild(dom.manageMenuList.firstChild);
+        }
+
+        state.products.forEach(function (prod) {
+          const itemRow = document.createElement('div');
+          itemRow.className = 'p-3.5 rounded-2xl bg-white border border-[#2B6E82]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs';
+
+          const info = document.createElement('div');
+          info.className = 'min-w-0 flex-1';
+
+          const nameEl = document.createElement('p');
+          nameEl.className = 'text-sm font-extrabold text-[#1A2830] truncate';
+          nameEl.textContent = prod.name;
+
+          const metaEl = document.createElement('p');
+          metaEl.className = 'text-xs font-semibold text-[#4C606B] mt-0.5 truncate';
+          metaEl.textContent = prod.shopName + ' • ' + formatRupiah(prod.price);
+
+          info.appendChild(nameEl);
+          info.appendChild(metaEl);
+
+          const actions = document.createElement('div');
+          actions.className = 'flex items-center gap-2 shrink-0';
+
+          const btnToggleStock = document.createElement('button');
+          btnToggleStock.type = 'button';
+          btnToggleStock.dataset.toggleStockId = prod.id;
+          btnToggleStock.className = prod.stockStatus === 'Ready Stock'
+            ? 'min-h-[38px] px-3 py-1.5 rounded-xl bg-[#E8F5EF] hover:bg-[#D1FAE5] text-[#2E7D5B] text-xs font-extrabold cursor-pointer'
+            : 'min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold cursor-pointer';
+          btnToggleStock.textContent = prod.stockStatus;
+
+          actions.appendChild(btnToggleStock);
+
+          if (!prod.isDefault) {
+            const btnDelete = document.createElement('button');
+            btnDelete.type = 'button';
+            btnDelete.dataset.deleteProductId = prod.id;
+            btnDelete.className = 'min-h-[38px] px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-extrabold transition-colors cursor-pointer';
+            btnDelete.textContent = 'Hapus';
+            actions.appendChild(btnDelete);
+          }
+
+          itemRow.appendChild(info);
+          itemRow.appendChild(actions);
+          dom.manageMenuList.appendChild(itemRow);
+        });
+      }
+
+      /**
+       * Keranjang Belanja Operations
+       */
+      function addToCart(productId) {
+        const product = state.products.find(function (p) { return p.id === productId; });
+        if (!product) return;
+
+        const existing = state.cart.find(function (item) { return item.id === productId; });
+        if (existing) {
+          if (existing.qty >= 99) {
+            showToast('Maksimal 99 porsi per menu.', 'error');
+            return;
+          }
+          existing.qty += 1;
+        } else {
+          state.cart.push({ id: productId, qty: 1 });
+        }
+
+        saveCartToStorage();
+        renderCart();
+        showToast('"' + product.name + '" ditambahkan ke keranjang.');
+      }
+
+      function changeCartQty(productId, delta) {
+        const idx = state.cart.findIndex(function (item) { return item.id === productId; });
+        if (idx === -1) return;
+
+        const nextQty = state.cart[idx].qty + delta;
+        if (nextQty <= 0) {
+          state.cart.splice(idx, 1);
+          showToast('Menu dihapus dari keranjang.');
+        } else if (nextQty <= 99) {
+          state.cart[idx].qty = nextQty;
+        }
+
+        saveCartToStorage();
+        renderCart();
+      }
+
+      function removeCartItem(productId) {
+        const idx = state.cart.findIndex(function (item) { return item.id === productId; });
+        if (idx > -1) {
+          state.cart.splice(idx, 1);
+          saveCartToStorage();
+          renderCart();
+          showToast('Menu dihapus dari keranjang.');
+        }
+      }
+
+      function renderCart() {
+        while (dom.cartItemsContainer.firstChild) {
+          dom.cartItemsContainer.removeChild(dom.cartItemsContainer.firstChild);
+        }
+
+        let totalItems = 0;
+        let itemsSubtotal = 0;
+        const shippingFee = Number(dom.deliveryZone.value) || 0;
+
+        if (state.cart.length === 0) {
+          dom.btnClearCart.classList.add('hidden');
+          dom.btnCheckoutWa.disabled = true;
+
+          const emptyBox = document.createElement('div');
+          emptyBox.className = 'p-6 rounded-2xl bg-white border border-dashed border-[#2B6E82]/40 text-center space-y-1';
+
+          const pTitle = document.createElement('p');
+          pTitle.className = 'text-sm font-extrabold text-[#1D4E5E]';
+          pTitle.textContent = 'Keranjang Belanja Masih Kosong';
+
+          const pSub = document.createElement('p');
+          pSub.className = 'text-xs text-[#4C606B]';
+          pSub.textContent = 'Pilih kuliner khas Kota Langsa dari katalog UMKM untuk memesan via WhatsApp.';
+
+          emptyBox.appendChild(pTitle);
+          emptyBox.appendChild(pSub);
+          dom.cartItemsContainer.appendChild(emptyBox);
+        } else {
+          dom.btnClearCart.classList.remove('hidden');
+          dom.btnCheckoutWa.disabled = false;
+
+          state.cart.forEach(function (item) {
+            const product = state.products.find(function (p) { return p.id === item.id; });
+            if (!product) return;
+
+            totalItems += item.qty;
+            itemsSubtotal += product.price * item.qty;
+
+            const row = document.createElement('div');
+            row.className = 'p-3.5 rounded-2xl bg-white border border-[#2B6E82]/20 flex items-center justify-between gap-2.5 shadow-2xs';
+
+            const infoDiv = document.createElement('div');
+            infoDiv.className = 'min-w-0 flex-1';
+
+            const nameEl = document.createElement('p');
+            nameEl.className = 'text-sm font-extrabold text-[#1A2830] truncate';
+            nameEl.textContent = product.name;
+
+            const shopEl = document.createElement('p');
+            shopEl.className = 'text-[11px] font-bold text-[#2B6E82] truncate';
+            shopEl.textContent = product.shopName + ' (' + product.stockStatus + ')';
+
+            const priceEl = document.createElement('p');
+            priceEl.className = 'text-xs font-extrabold text-[#D96B27] mt-0.5';
+            priceEl.textContent = formatRupiah(product.price) + ' x ' + item.qty;
+
+            infoDiv.appendChild(nameEl);
+            infoDiv.appendChild(shopEl);
+            infoDiv.appendChild(priceEl);
+
+            const ctrlDiv = document.createElement('div');
+            ctrlDiv.className = 'flex items-center gap-1.5 shrink-0';
+
+            const btnMinus = document.createElement('button');
+            btnMinus.type = 'button';
+            btnMinus.dataset.cartOp = 'dec';
+            btnMinus.dataset.productId = product.id;
+            btnMinus.setAttribute('aria-label', 'Kurangi porsi ' + product.name);
+            btnMinus.className = 'w-9 h-9 rounded-xl bg-[#FAF6EE] border border-[#2B6E82]/30 text-[#1D4E5E] font-extrabold hover:bg-[#E6F2F5] flex items-center justify-center cursor-pointer';
+            btnMinus.textContent = '−';
+
+            const qtySpan = document.createElement('span');
+            qtySpan.className = 'w-6 text-center text-sm font-extrabold text-[#1A2830]';
+            qtySpan.textContent = String(item.qty);
+
+            const btnPlus = document.createElement('button');
+            btnPlus.type = 'button';
+            btnPlus.dataset.cartOp = 'inc';
+            btnPlus.dataset.productId = product.id;
+            btnPlus.setAttribute('aria-label', 'Tambah porsi ' + product.name);
+            btnPlus.className = 'w-9 h-9 rounded-xl bg-[#D96B27] text-white font-extrabold hover:bg-[#B85417] flex items-center justify-center cursor-pointer';
+            btnPlus.textContent = '+';
+
+            const btnDel = document.createElement('button');
+            btnDel.type = 'button';
+            btnDel.dataset.cartOp = 'del';
+            btnDel.dataset.productId = product.id;
+            btnDel.setAttribute('aria-label', 'Hapus ' + product.name);
+            btnDel.className = 'w-9 h-9 rounded-xl bg-rose-100 text-rose-700 font-bold hover:bg-rose-200 flex items-center justify-center cursor-pointer ml-0.5';
+            btnDel.textContent = '×';
+
+            ctrlDiv.appendChild(btnMinus);
+            ctrlDiv.appendChild(qtySpan);
+            ctrlDiv.appendChild(btnPlus);
+            ctrlDiv.appendChild(btnDel);
+
+            row.appendChild(infoDiv);
+            row.appendChild(ctrlDiv);
+            dom.cartItemsContainer.appendChild(row);
+          });
+        }
+
+        const grandTotal = state.cart.length > 0 ? itemsSubtotal + shippingFee : 0;
+
+        dom.cartBadge.textContent = String(totalItems);
+        dom.cartItemsSubtotal.textContent = formatRupiah(itemsSubtotal);
+        dom.cartShippingFee.textContent = formatRupiah(shippingFee);
+        dom.cartGrandTotal.textContent = formatRupiah(grandTotal);
+      }
+
+      /**
+       * Form Handlers (Tambah Menu UMKM, Booking Meja Kafe, Daftar Mitra, Checkout WA)
+       */
+      function handleAddProductSubmit(event) {
+        event.preventDefault();
+
+        const cleanName = sanitizeText(dom.inputFoodName.value, 60);
+        const cleanShop = sanitizeText(dom.inputShopName.value, 50);
+        const chosenCategory = dom.inputCategory.value;
+        const chosenStock = dom.inputStockStatus.value === 'Pre-Order (PO)' ? 'Pre-Order (PO)' : 'Ready Stock';
+        const parsedPrice = Number(dom.inputPrice.value);
+        const normalizedWa = normalizeWhatsAppNumber(dom.inputWaNumber.value);
+        const cleanDesc = sanitizeText(dom.inputDescription.value, 180);
+        const rawImg = dom.inputImageUrl.value.trim();
+
+        if (cleanName.length < 3) {
+          showToast('Nama makanan minimal 3 karakter.', 'error');
+          dom.inputFoodName.focus();
+          return;
+        }
+        if (cleanShop.length < 3) {
+          showToast('Nama warung / UMKM minimal 3 karakter.', 'error');
+          dom.inputShopName.focus();
+          return;
+        }
+        if (!ALLOWED_CATEGORIES.includes(chosenCategory)) {
+          showToast('Kategori kuliner tidak valid.', 'error');
+          return;
+        }
+        if (!Number.isFinite(parsedPrice) || parsedPrice < 1000 || parsedPrice > 10000000) {
+          showToast('Harga harus antara Rp1.000 hingga Rp10.000.000.', 'error');
+          dom.inputPrice.focus();
+          return;
+        }
+        if (!isValidWhatsAppNumber(normalizedWa)) {
+          showToast('Nomor WhatsApp tidak valid. Gunakan format 628... atau 08...', 'error');
+          dom.inputWaNumber.focus();
+          return;
+        }
+        if (cleanDesc.length < 8) {
+          showToast('Deskripsi & lokasi warung minimal 8 karakter.', 'error');
+          dom.inputDescription.focus();
+          return;
+        }
+        if (rawImg && !rawImg.startsWith('https://')) {
+          showToast('URL foto harus menggunakan https:// atau kosongkan.', 'error');
+          dom.inputImageUrl.focus();
+          return;
+        }
+
+        const newProduct = {
+          id: 'KL-UMKM-' + Date.now(),
+          isDefault: false,
+          name: cleanName,
+          shopName: cleanShop,
+          category: chosenCategory,
+          stockStatus: chosenStock,
+          price: Math.round(parsedPrice),
+          whatsapp: normalizedWa,
+          description: cleanDesc,
+          imageUrl: validateSafeImageUrl(rawImg, cleanName, chosenCategory)
+        };
+
+        state.products.unshift(newProduct);
+        saveProductsToStorage();
+
+        switchExplorationMode('umkm');
+        state.selectedCategory = 'Semua';
+        state.selectedStockFilter = 'Semua';
+        state.searchQuery = '';
+        dom.searchInput.value = '';
+        dom.stockFilterSelect.value = 'Semua';
+        updateCategoryButtonsUI();
+        renderProducts();
+
+        dom.addProductForm.reset();
+        closeModal(dom.addProductModal);
+        showToast('Menu "' + newProduct.name + '" berhasil ditambahkan!');
+      }
+
+      function handleBookingCafeSubmit(event) {
+        event.preventDefault();
+        if (!state.activeBookingCafe) return;
+
+        const guestName = sanitizeText(dom.bookingGuestName.value, 60);
+        const bookDate = sanitizeText(dom.bookingDate.value, 20);
+        const bookTime = sanitizeText(dom.bookingTime.value, 10);
+        const paxCount = Number(dom.bookingPax.value);
+        const areaChoice = sanitizeText(dom.bookingArea.value, 40);
+        const bookNote = sanitizeText(dom.bookingNote.value, 100);
+
+        if (guestName.length < 2) {
+          showToast('Mohon isi nama pemesan meja.', 'error');
+          dom.bookingGuestName.focus();
+          return;
+        }
+        if (!bookDate || !bookTime) {
+          showToast('Mohon pilih tanggal dan jam kedatangan.', 'error');
+          return;
+        }
+        if (!Number.isInteger(paxCount) || paxCount < 1 || paxCount > 50) {
+          showToast('Jumlah orang harus antara 1 hingga 50.', 'error');
+          return;
+        }
+
+        const cafe = state.activeBookingCafe;
+        const message =
+          'Halo *' + cafe.name + '*, saya ingin melakukan *Reservasi / Booking Meja* melalui *Website Kulineran Langsa*:\n\n' +
+          '*Nama Pemesan:* ' + guestName + '\n' +
+          '*Tanggal:* ' + bookDate + '\n' +
+          '*Jam Kedatangan:* ' + bookTime + ' WIB\n' +
+          '*Jumlah Orang:* ' + paxCount + ' Orang\n' +
+          '*Pilihan Area:* ' + areaChoice + '\n' +
+          '*Catatan:* ' + (bookNote || '-') + '\n\n' +
+          'Mohon konfirmasi ketersediaan meja. Terima kasih!';
+
+        const waUrl = 'https://wa.me/' + cafe.whatsapp + '?text=' + encodeURIComponent(message);
+        const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+        if (popup) popup.opener = null;
+
+        closeModal(dom.bookingCafeModal);
+        showToast('Membuka WhatsApp untuk reservasi meja di ' + cafe.name + '...');
+      }
+
+      function handlePartnerFormSubmit(event) {
+        event.preventDefault();
+
+        const bType = sanitizeText(dom.partnerType.value, 40);
+        const bName = sanitizeText(dom.partnerBusinessName.value, 60);
+        const oName = sanitizeText(dom.partnerOwnerName.value, 50);
+        const pWa = normalizeWhatsAppNumber(dom.partnerWa.value);
+        const pAddr = sanitizeText(dom.partnerAddress.value, 120);
+        const pHighlight = sanitizeText(dom.partnerHighlight.value, 180);
+
+        if (bName.length < 3 || oName.length < 2) {
+          showToast('Mohon lengkapi nama usaha dan nama pengelola.', 'error');
+          return;
+        }
+        if (!isValidWhatsAppNumber(pWa)) {
+          showToast('Nomor WhatsApp usaha tidak valid (gunakan 628... atau 08...).', 'error');
+          dom.partnerWa.focus();
+          return;
+        }
+        if (pAddr.length < 6 || pHighlight.length < 8) {
+          showToast('Mohon lengkapi alamat dan menu andalan/jam buka usaha.', 'error');
+          return;
+        }
+
+        const message =
+          'Halo *Admin Website Kulineran Langsa*, saya ingin mendaftarkan usaha sebagai *Mitra UMKM / Kafe Kota Langsa*:\n\n' +
+          '*Jenis Usaha:* ' + bType + '\n' +
+          '*Nama Usaha / Kafe:* ' + bName + '\n' +
+          '*Nama Pemilik:* ' + oName + '\n' +
+          '*Nomor WhatsApp Usaha:* ' + pWa + '\n' +
+          '*Alamat di Kota Langsa:* ' + pAddr + '\n' +
+          '*Menu Andalan & Jam Buka:* ' + pHighlight + '\n\n' +
+          'Mohon dibantu penayangan profil usaha kami di katalog. Terima kasih!';
+
+        const waUrl = 'https://wa.me/' + ADMIN_LANGSA_WA + '?text=' + encodeURIComponent(message);
+        const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+        if (popup) popup.opener = null;
+
+        dom.partnerForm.reset();
+        closeModal(dom.partnerModal);
+        showToast('Formulir pendaftaran mitra siap dikirim via WhatsApp!');
+      }
+
+      function handleWhatsAppCheckout() {
+        if (state.cart.length === 0) {
+          showToast('Keranjang belanja masih kosong.', 'error');
+          return;
+        }
+
+        const cleanCustomer = sanitizeText(dom.customerName.value, 60);
+        const cleanAddress = sanitizeText(dom.customerAddress.value, 180);
+        const cleanNote = sanitizeText(dom.customerNote.value, 100);
+        const targetMode = dom.waTargetMode.value;
+        const shippingFee = Number(dom.deliveryZone.value) || 0;
+        const zoneLabel = dom.deliveryZone.options[dom.deliveryZone.selectedIndex].text;
+
+        if (cleanCustomer.length < 2) {
+          showToast('Mohon isi Nama Pemesan terlebih dahulu.', 'error');
+          dom.customerName.focus();
+          return;
+        }
+        if (cleanAddress.length < 6) {
+          showToast('Mohon isi Alamat Lengkap di Kota Langsa.', 'error');
+          dom.customerAddress.focus();
+          return;
+        }
+
+        let itemsSubtotal = 0;
+        const lines = [];
+        let primarySellerWa = ADMIN_LANGSA_WA;
+        let primaryShopName = 'Kulineran Langsa';
+
+        state.cart.forEach(function (item, idx) {
+          const prod = state.products.find(function (p) { return p.id === item.id; });
+          if (prod) {
+            if (idx === 0) {
+              primarySellerWa = prod.whatsapp;
+              primaryShopName = prod.shopName;
+            }
+            const sub = prod.price * item.qty;
+            itemsSubtotal += sub;
+            lines.push(
+              (idx + 1) + '. ' + prod.name + ' [' + prod.shopName + ' - ' + prod.stockStatus + '] (' + item.qty + 'x) = ' + formatRupiah(sub)
+            );
+          }
+        });
+
+        const grandTotal = itemsSubtotal + shippingFee;
+        const destinationWa = targetMode === 'seller' ? primarySellerWa : ADMIN_LANGSA_WA;
+        const greetingTarget = targetMode === 'seller' ? primaryShopName : 'Admin Kulineran Langsa';
+
+        const message =
+          'Halo *' + greetingTarget + '*, saya ingin memesan melalui *Website Kulineran Langsa*:\n\n' +
+          '*Daftar Menu Pesanan:*\n' +
+          lines.join('\n') + '\n\n' +
+          '*Subtotal Menu:* ' + formatRupiah(itemsSubtotal) + '\n' +
+          '*Zona & Ongkir:* ' + zoneLabel + '\n' +
+          '*Total Pembayaran:* ' + formatRupiah(grandTotal) + '\n' +
+          '-----------------------------------\n' +
+          '*Nama Pemesan:* ' + cleanCustomer + '\n' +
+          '*Alamat Antar (Kota Langsa):* ' + cleanAddress + '\n' +
+          '*Catatan:* ' + (cleanNote || '-') + '\n\n' +
+          'Mohon konfirmasi ketersediaan pesanan. Terima kasih!';
+
+        const waUrl = 'https://wa.me/' + destinationWa + '?text=' + encodeURIComponent(message);
+        const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+        if (popup) popup.opener = null;
+        showToast('Membuka WhatsApp untuk mengirim pesanan...');
+      }
+
+      /**
+       * Helper Buka/Tutup Modal & UI Filter
+       */
+      function openModal(modalEl) {
+        modalEl.classList.remove('hidden');
+        modalEl.classList.add('flex');
+      }
+
+      function closeModal(modalEl) {
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+      }
+
+      function openBookingModalForCafe(cafe) {
+        state.activeBookingCafe = cafe;
+        dom.bookingCafeSubtitle.textContent = cafe.name + ' (' + cafe.hoursLabel + ')';
+        const todayIso = new Date().toISOString().split('T')[0];
+        dom.bookingDate.value = todayIso;
+        openModal(dom.bookingCafeModal);
+      }
+
+      function updateCategoryButtonsUI() {
+        dom.categoryFilters.querySelectorAll('.category-btn').forEach(function (b) {
+          const active = b.dataset.category === state.selectedCategory;
+          b.className = active
+            ? 'category-btn min-h-[44px] px-4 py-2 rounded-2xl text-sm font-extrabold bg-[#D96B27] text-white shadow-sm ring-2 ring-[#D96B27]/30 transition-all cursor-pointer'
+            : 'category-btn min-h-[44px] px-4 py-2 rounded-2xl text-sm font-bold bg-[#E6F2F5] text-[#1D4E5E] hover:bg-[#2B6E82] hover:text-white transition-all cursor-pointer';
+        });
+      }
+
+      function updateVibeButtonsUI() {
+        dom.cafeVibeFilters.querySelectorAll('.vibe-btn').forEach(function (b) {
+          const active = b.dataset.vibe === state.selectedVibe;
+          b.className = active
+            ? 'vibe-btn min-h-[44px] px-4 py-2 rounded-2xl text-sm font-extrabold bg-[#2B6E82] text-white shadow-sm ring-2 ring-[#2B6E82]/30 transition-all cursor-pointer'
+            : 'vibe-btn min-h-[44px] px-4 py-2 rounded-2xl text-sm font-bold bg-[#E6F2F5] text-[#1D4E5E] hover:bg-[#2B6E82] hover:text-white transition-all cursor-pointer';
+        });
+      }
+
+      function closeMobileDrawer() {
+        dom.mobileNavDrawer.classList.add('hidden');
+        dom.iconMenuOpen.classList.remove('hidden');
+        dom.iconMenuClose.classList.add('hidden');
+        dom.btnMobileMenu.setAttribute('aria-expanded', 'false');
+      }
+
+      /**
+       * Registrasi Seluruh Event Listeners
+       */
+      function bindEvents() {
+        // Switch Mode UMKM vs Kafe
+        dom.tabModeUmkm.addEventListener('click', function () {
+          switchExplorationMode('umkm');
+        });
+        dom.tabModeCafe.addEventListener('click', function () {
+          switchExplorationMode('cafe');
+        });
+        document.querySelectorAll('.nav-mode-link').forEach(function (el) {
+          el.addEventListener('click', function () {
+            switchExplorationMode(el.dataset.navMode);
+          });
+        });
+
+        // Filter & Pencarian UMKM
+        dom.searchInput.addEventListener('input', function (e) {
+          state.searchQuery = sanitizeText(e.target.value, 60);
+          renderProducts();
+        });
+        dom.stockFilterSelect.addEventListener('change', function (e) {
+          state.selectedStockFilter = e.target.value;
+          renderProducts();
+        });
+        dom.sortSelect.addEventListener('change', function (e) {
+          state.sortBy = e.target.value;
+          renderProducts();
+        });
+        dom.categoryFilters.addEventListener('click', function (e) {
+          const btn = e.target.closest('.category-btn');
+          if (!btn) return;
+          state.selectedCategory = btn.dataset.category || 'Semua';
+          updateCategoryButtonsUI();
+          renderProducts();
+        });
+        dom.btnResetFilter.addEventListener('click', function () {
+          state.searchQuery = '';
+          state.selectedCategory = 'Semua';
+          state.selectedStockFilter = 'Semua';
+          state.sortBy = 'newest';
+          dom.searchInput.value = '';
+          dom.stockFilterSelect.value = 'Semua';
+          dom.sortSelect.value = 'newest';
+          updateCategoryButtonsUI();
+          renderProducts();
+        });
+        dom.productGrid.addEventListener('click', function (e) {
+          const btn = e.target.closest('button[data-add-product-id]');
+          if (!btn) return;
+          addToCart(btn.dataset.addProductId);
+        });
+
+        // Filter & Pencarian Kafe Langsa
+        dom.cafeSearchInput.addEventListener('input', function (e) {
+          state.cafeSearchQuery = sanitizeText(e.target.value, 60);
+          renderCafes();
+        });
+        dom.cafeDistrictSelect.addEventListener('change', function (e) {
+          state.selectedDistrict = e.target.value;
+          renderCafes();
+        });
+        dom.cafeStatusSelect.addEventListener('change', function (e) {
+          state.selectedCafeStatus = e.target.value;
+          renderCafes();
+        });
+        dom.cafeVibeFilters.addEventListener('click', function (e) {
+          const btn = e.target.closest('.vibe-btn');
+          if (!btn) return;
+          state.selectedVibe = btn.dataset.vibe || 'Semua';
+          updateVibeButtonsUI();
+          renderCafes();
+        });
+        dom.btnResetCafeFilter.addEventListener('click', function () {
+          state.cafeSearchQuery = '';
+          state.selectedDistrict = 'Semua';
+          state.selectedCafeStatus = 'Semua';
+          state.selectedVibe = 'Semua';
+          dom.cafeSearchInput.value = '';
+          dom.cafeDistrictSelect.value = 'Semua';
+          dom.cafeStatusSelect.value = 'Semua';
+          updateVibeButtonsUI();
+          renderCafes();
+        });
+        dom.cafeGrid.addEventListener('click', function (e) {
+          const btn = e.target.closest('button[data-book-cafe-id]');
+          if (!btn) return;
+          const cafe = LANGSA_CAFES.find(function (c) { return c.id === btn.dataset.bookCafeId; });
+          if (cafe) openBookingModalForCafe(cafe);
+        });
+
+        // Booking Meja Modal
+        dom.btnCloseBookingModal.addEventListener('click', function () { closeModal(dom.bookingCafeModal); });
+        dom.btnCancelBookingModal.addEventListener('click', function () { closeModal(dom.bookingCafeModal); });
+        dom.bookingCafeModal.addEventListener('click', function (e) {
+          if (e.target === dom.bookingCafeModal) closeModal(dom.bookingCafeModal);
+        });
+        dom.bookingCafeForm.addEventListener('submit', handleBookingCafeSubmit);
+
+        // Randomizer Modal
+        dom.btnOpenRandomizer.addEventListener('click', function () {
+          rollRandomRecommendation();
+          openModal(dom.randomizerModal);
+        });
+        dom.btnCloseRandomizer.addEventListener('click', function () { closeModal(dom.randomizerModal); });
+        dom.randomizerModal.addEventListener('click', function (e) {
+          if (e.target === dom.randomizerModal) closeModal(dom.randomizerModal);
+        });
+        dom.randomizerModal.querySelectorAll('.mood-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.randomizerMood = btn.dataset.mood || 'all';
+            dom.randomizerModal.querySelectorAll('.mood-btn').forEach(function (b) {
+              const active = b.dataset.mood === state.randomizerMood;
+              b.className = active
+                ? 'mood-btn min-h-[44px] px-2.5 py-2 rounded-xl text-xs font-extrabold bg-[#D96B27] text-white cursor-pointer'
+                : 'mood-btn min-h-[44px] px-2.5 py-2 rounded-xl text-xs font-bold bg-white border border-[#2B6E82]/25 text-[#1D4E5E] cursor-pointer';
+            });
+            rollRandomRecommendation();
+          });
+        });
+        dom.btnRerollRandomizer.addEventListener('click', rollRandomRecommendation);
+        dom.btnActionRandomizer.addEventListener('click', function () {
+          if (!state.currentRandomPick) return;
+          closeModal(dom.randomizerModal);
+          if (state.currentRandomPick.kind === 'umkm') {
+            addToCart(state.currentRandomPick.item.id);
+          } else {
+            openBookingModalForCafe(state.currentRandomPick.item);
+          }
+        });
+
+        // Pendaftaran Mitra Modal
+        [dom.btnOpenPartnerModal, dom.btnCardPartner, dom.btnFooterPartner].forEach(function (btn) {
+          if (btn) btn.addEventListener('click', function () { openModal(dom.partnerModal); });
+        });
+        dom.btnMobilePartnerModal.addEventListener('click', function () {
+          closeMobileDrawer();
+          openModal(dom.partnerModal);
+        });
+        dom.btnClosePartnerModal.addEventListener('click', function () { closeModal(dom.partnerModal); });
+        dom.btnCancelPartnerModal.addEventListener('click', function () { closeModal(dom.partnerModal); });
+        dom.partnerModal.addEventListener('click', function (e) {
+          if (e.target === dom.partnerModal) closeModal(dom.partnerModal);
+        });
+        dom.partnerForm.addEventListener('submit', handlePartnerFormSubmit);
+
+        // Tambah Menu UMKM Modal
+        dom.btnOpenAddModal.addEventListener('click', function () { openModal(dom.addProductModal); });
+        dom.btnMobileAddModal.addEventListener('click', function () {
+          closeMobileDrawer();
+          openModal(dom.addProductModal);
+        });
+        dom.btnCloseAddModal.addEventListener('click', function () { closeModal(dom.addProductModal); });
+        dom.btnCancelAddModal.addEventListener('click', function () { closeModal(dom.addProductModal); });
+        dom.addProductModal.addEventListener('click', function (e) {
+          if (e.target === dom.addProductModal) closeModal(dom.addProductModal);
+        });
+        dom.addProductForm.addEventListener('submit', handleAddProductSubmit);
+
+        // Kelola Menu Modal
+        dom.btnOpenManageModal.addEventListener('click', function () {
+          renderManageMenuList();
+          openModal(dom.manageMenuModal);
+        });
+        dom.btnMobileManageModal.addEventListener('click', function () {
+          closeMobileDrawer();
+          renderManageMenuList();
+          openModal(dom.manageMenuModal);
+        });
+        dom.btnCloseManageModal.addEventListener('click', function () { closeModal(dom.manageMenuModal); });
+        dom.btnManageDone.addEventListener('click', function () { closeModal(dom.manageMenuModal); });
+        dom.btnManageAddNew.addEventListener('click', function () {
+          closeModal(dom.manageMenuModal);
+          openModal(dom.addProductModal);
+        });
+        dom.manageMenuModal.addEventListener('click', function (e) {
+          if (e.target === dom.manageMenuModal) closeModal(dom.manageMenuModal);
+        });
+        dom.manageMenuList.addEventListener('click', function (e) {
+          const toggleBtn = e.target.closest('button[data-toggle-stock-id]');
+          if (toggleBtn) {
+            const prod = state.products.find(function (p) { return p.id === toggleBtn.dataset.toggleStockId; });
+            if (prod) {
+              prod.stockStatus = prod.stockStatus === 'Ready Stock' ? 'Pre-Order (PO)' : 'Ready Stock';
+              saveProductsToStorage();
+              renderProducts();
+              renderCart();
+              renderManageMenuList();
+              showToast('Status "' + prod.name + '" diubah menjadi ' + prod.stockStatus + '.');
+            }
+            return;
+          }
+
+          const delBtn = e.target.closest('button[data-delete-product-id]');
+          if (!delBtn) return;
+          const targetId = delBtn.dataset.deleteProductId;
+          const targetProd = state.products.find(function (p) { return p.id === targetId; });
+          if (!targetProd || targetProd.isDefault) return;
+
+          openCustomConfirm(
+            'Hapus Menu UMKM?',
+            'Menu "' + targetProd.name + '" akan dihapus dari katalog dan keranjang.',
+            function () {
+              state.products = state.products.filter(function (p) { return p.id !== targetId; });
+              state.cart = state.cart.filter(function (c) { return c.id !== targetId; });
+              saveProductsToStorage();
+              saveCartToStorage();
+              renderProducts();
+              renderCart();
+              renderManageMenuList();
+              showToast('Menu "' + targetProd.name + '" telah dihapus.');
+            }
+          );
+        });
+
+        // Keranjang Belanja Drawer
+        dom.btnOpenCart.addEventListener('click', function () { dom.cartDrawerBackdrop.classList.remove('hidden'); });
+        dom.btnCloseCart.addEventListener('click', function () { dom.cartDrawerBackdrop.classList.add('hidden'); });
+        dom.cartDrawerBackdrop.addEventListener('click', function (e) {
+          if (e.target === dom.cartDrawerBackdrop) dom.cartDrawerBackdrop.classList.add('hidden');
+        });
+        dom.deliveryZone.addEventListener('change', renderCart);
+        dom.cartItemsContainer.addEventListener('click', function (e) {
+          const btn = e.target.closest('button[data-cart-op]');
+          if (!btn) return;
+          const op = btn.dataset.cartOp;
+          const pid = btn.dataset.productId;
+          if (op === 'inc') changeCartQty(pid, 1);
+          else if (op === 'dec') changeCartQty(pid, -1);
+          else if (op === 'del') removeCartItem(pid);
+        });
+        dom.btnClearCart.addEventListener('click', function () {
+          openCustomConfirm(
+            'Kosongkan Keranjang Belanja?',
+            'Semua menu makanan yang telah Anda pilih di keranjang akan dihapus.',
+            function () {
+              state.cart = [];
+              saveCartToStorage();
+              renderCart();
+              showToast('Keranjang belanja telah dikosongkan.');
+            }
+          );
+        });
+        dom.btnCheckoutWa.addEventListener('click', handleWhatsAppCheckout);
+
+        // Modal Konfirmasi
+        dom.btnConfirmCancel.addEventListener('click', closeCustomConfirm);
+        dom.btnConfirmYes.addEventListener('click', function () {
+          if (typeof state.pendingConfirmAction === 'function') state.pendingConfirmAction();
+          closeCustomConfirm();
+        });
+
+        // Navigasi Mobile
+        dom.btnMobileMenu.addEventListener('click', function () {
+          const isOpen = !dom.mobileNavDrawer.classList.contains('hidden');
+          if (isOpen) {
+            closeMobileDrawer();
+          } else {
+            dom.mobileNavDrawer.classList.remove('hidden');
+            dom.iconMenuOpen.classList.add('hidden');
+            dom.iconMenuClose.classList.remove('hidden');
+            dom.btnMobileMenu.setAttribute('aria-expanded', 'true');
+          }
+        });
+        dom.mobileNavDrawer.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', closeMobileDrawer);
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeModal(dom.addProductModal);
+            closeModal(dom.bookingCafeModal);
+            closeModal(dom.randomizerModal);
+            closeModal(dom.partnerModal);
+            closeModal(dom.manageMenuModal);
+            dom.cartDrawerBackdrop.classList.add('hidden');
+            closeCustomConfirm();
+          }
+        });
+      }
+
+      function init() {
+        state.products = loadProductsFromStorage();
+        state.cart = loadCartFromStorage();
+        renderProducts();
+        renderCafes();
+        renderCart();
+        bindEvents();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
